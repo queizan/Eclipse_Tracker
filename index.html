@@ -248,9 +248,9 @@ html[data-theme="light"] #totalDuration.totality-remaining{color:#c65d00}
       <label class="alert-option"><input type="checkbox" data-alert="c1_30" checked><span>30 s antes de C1<small>Señal de atención + aviso hablado</small></span></label>
       <label class="alert-option"><input type="checkbox" data-alert="c1_10" checked><span>10 s antes de C1<small>Se usa cuando la cuenta atrás está desactivada</small></span></label>
       <label class="alert-option"><input type="checkbox" data-alert="c1_countdown" checked><span>Cuenta atrás 10→1 antes de C1<small>Un aviso inicial y números seguidos, sin pitidos intermedios</small></span></label>
-      <label class="alert-option"><input type="checkbox" data-alert="progress_25" checked><span>25 % de obscuración<small>Durante la fase creciente, si el lugar alcanza este valor</small></span></label>
-      <label class="alert-option"><input type="checkbox" data-alert="progress_50" checked><span>50 % de obscuración<small>Durante la fase creciente, si el lugar alcanza este valor</small></span></label>
-      <label class="alert-option"><input type="checkbox" data-alert="progress_75" checked><span>75 % de obscuración<small>Durante la fase creciente, si el lugar alcanza este valor</small></span></label>
+      <label class="alert-option"><input type="checkbox" data-alert="progress_25" checked><span>25 % de obscuración<small>Durante las fases creciente y decreciente, si el lugar alcanza este valor</small></span></label>
+      <label class="alert-option"><input type="checkbox" data-alert="progress_50" checked><span>50 % de obscuración<small>Durante las fases creciente y decreciente, si el lugar alcanza este valor</small></span></label>
+      <label class="alert-option"><input type="checkbox" data-alert="progress_75" checked><span>75 % de obscuración<small>Durante las fases creciente y decreciente, si el lugar alcanza este valor</small></span></label>
       <label class="alert-option"><input type="checkbox" data-alert="c2_600" checked><span>10 min antes de totalidad<small>Solo en ubicaciones con C2</small></span></label>
       <label class="alert-option"><input type="checkbox" data-alert="c2_300" checked><span>5 min antes de totalidad<small>Solo en ubicaciones con C2</small></span></label>
       <label class="alert-option"><input type="checkbox" data-alert="c2_60" checked><span>1 min antes de totalidad<small>Solo en ubicaciones con C2 · aviso “T minus”</small></span></label>
@@ -334,7 +334,7 @@ let appLanguage='es';
 const STATIC_TEXT={
 'Punto de observación':'Observation point','Introduce unas coordenadas o usa la ubicación actual. La aplicación no guarda ubicaciones.':'Enter coordinates or use your current location. The application does not save locations.','Coordenadas de Google Maps':'Google Maps coordinates','Pega latitud y longitud juntas, separadas por coma. Los datos permanecen únicamente durante esta sesión.':'Paste latitude and longitude together, separated by a comma. The data remains only for this session.','Altitud y zona horaria':'Altitude and time zone','España peninsular':'Mainland Spain','Canarias':'Canary Islands','Islandia':'Iceland','Calcular eclipse':'Calculate eclipse','Usar mi ubicación':'Use my location','Introduce unas coordenadas o pulsa “Usar mi ubicación”.':'Enter coordinates or select “Use my location”.',
 'Privacidad:':'Privacy:','la aplicación no guarda las coordenadas, la altitud ni el historial de puntos en el dispositivo.':'the application does not save coordinates, altitude, or location history on the device.','Seguridad ocular:':'Eye safety:','No mire directamente al Sol sin protección solar adecuada. Utilice únicamente gafas para eclipses o visores solares en perfecto estado que cumplan la norma ISO 12312-2 y siga siempre las instrucciones del fabricante. Las gafas de sol convencionales no ofrecen protección suficiente. Para telescopios, cámaras o prismáticos, utilice filtros solares específicos correctamente instalados en la parte frontal del instrumento. Esta aplicación es solo una herramienta informativa y no sustituye las instrucciones del fabricante ni el asesoramiento de profesionales. El usuario es responsable de comprobar el estado, la autenticidad y el uso correcto de sus gafas y filtros.':'Never look directly at the Sun without suitable solar protection. Use only eclipse glasses or solar viewers in perfect condition that comply with ISO 12312-2, and always follow the manufacturer’s instructions. Ordinary sunglasses do not provide sufficient protection. For telescopes, cameras, or binoculars, use dedicated solar filters correctly installed at the front of the instrument. This application is an informational tool only and does not replace manufacturer instructions or professional advice. The user is responsible for checking the condition, authenticity, and correct use of glasses and filters.','Advertencia:':'Warning:','Nunca mire al Sol a través de una cámara, telescopio o prismáticos usando únicamente gafas para eclipses. La luz concentrada puede atravesar el visor y causar lesiones oculares graves.':'Never look at the Sun through a camera, telescope, or binoculars while wearing only eclipse glasses. Concentrated sunlight can pass through the viewer and cause severe eye injury.',
-'🔊 Avisos de voz y pantalla':'🔊 Voice and screen alerts','30 min antes de C1':'30 min before C1','10 min antes de C1':'10 min before C1','5 min antes de C1':'5 min before C1','1 min antes de C1':'1 min before C1','30 s antes de C1':'30 s before C1','10 s antes de C1':'10 s before C1','Señal de atención + aviso hablado':'Attention signal + spoken alert','Se usa cuando la cuenta atrás está desactivada':'Used when the countdown is disabled','Cuenta atrás 10→1 antes de C1':'10→1 countdown before C1','Un aviso inicial y números seguidos, sin pitidos intermedios':'One initial alert followed by the numbers, without intermediate beeps','25 % de obscuración':'25% obscuration','50 % de obscuración':'50% obscuration','75 % de obscuración':'75% obscuration','Durante la fase creciente, si el lugar alcanza este valor':'During the increasing phase, if the location reaches this value','10 min antes de totalidad':'10 min before totality','5 min antes de totalidad':'5 min before totality','1 min antes de totalidad':'1 min before totality','30 s antes de totalidad':'30 s before totality','Solo en ubicaciones con C2':'Only at locations with C2','Solo en ubicaciones con C2 · aviso “T minus”':'Only at locations with C2 · “T minus” alert','Cuenta atrás 10→1 antes de C2':'10→1 countdown before C2','Inicio del eclipse parcial':'Partial eclipse begins','Inicio de la totalidad':'Totality begins','Cuenta atrás 10→1 antes del máximo':'10→1 countdown before maximum','Una señal inicial de 2 segundos y números seguidos':'One initial 2-second signal followed by the numbers','Máximo':'Maximum','Máximo del eclipse':'Maximum eclipse','Final de la totalidad':'Totality ends','Final del eclipse':'Eclipse ends','Pantalla activa al iniciar LIVE o una simulación':'Screen stays active when LIVE or a simulation starts','Probar señal y voz':'Test signal and voice',
+'🔊 Avisos de voz y pantalla':'🔊 Voice and screen alerts','30 min antes de C1':'30 min before C1','10 min antes de C1':'10 min before C1','5 min antes de C1':'5 min before C1','1 min antes de C1':'1 min before C1','30 s antes de C1':'30 s before C1','10 s antes de C1':'10 s before C1','Señal de atención + aviso hablado':'Attention signal + spoken alert','Se usa cuando la cuenta atrás está desactivada':'Used when the countdown is disabled','Cuenta atrás 10→1 antes de C1':'10→1 countdown before C1','Un aviso inicial y números seguidos, sin pitidos intermedios':'One initial alert followed by the numbers, without intermediate beeps','25 % de obscuración':'25% obscuration','50 % de obscuración':'50% obscuration','75 % de obscuración':'75% obscuration','Durante las fases creciente y decreciente, si el lugar alcanza este valor':'During the increasing phase, if the location reaches this value','10 min antes de totalidad':'10 min before totality','5 min antes de totalidad':'5 min before totality','1 min antes de totalidad':'1 min before totality','30 s antes de totalidad':'30 s before totality','Solo en ubicaciones con C2':'Only at locations with C2','Solo en ubicaciones con C2 · aviso “T minus”':'Only at locations with C2 · “T minus” alert','Cuenta atrás 10→1 antes de C2':'10→1 countdown before C2','Inicio del eclipse parcial':'Partial eclipse begins','Inicio de la totalidad':'Totality begins','Cuenta atrás 10→1 antes del máximo':'10→1 countdown before maximum','Una señal inicial de 2 segundos y números seguidos':'One initial 2-second signal followed by the numbers','Máximo':'Maximum','Máximo del eclipse':'Maximum eclipse','Final de la totalidad':'Totality ends','Final del eclipse':'Eclipse ends','Pantalla activa al iniciar LIVE o una simulación':'Screen stays active when LIVE or a simulation starts','Probar señal y voz':'Test signal and voice',
 'READY · tiempo real':'READY · real time','Full simulation from now':'Full simulation from now','Simulate C2':'Simulate C2','Pause':'Pause','Voice alerts: on':'Voice alerts: on','Eclipse parcial':'Partial eclipse','Próxima fase':'Next phase','Coordenadas sin calcular':'Coordinates not calculated','Cuenta atrás hasta C1':'Countdown to C1','Tipo local':'Local type','Obscuración máxima':'Maximum obscuration','Duración totalidad':'Totality duration','Altura al máximo':'Altitude at maximum','Altitud actual':'Current altitude','Altura real del Sol ahora':'Current Sun altitude','Azimut al máximo':'Azimuth at maximum','Duración completa':'Full duration','Fases del eclipse':'Eclipse phases','Hora local del punto seleccionado':'Local time at the selected point','Reiniciar visualización':'Reset visualization','Detalle de circunstancias locales':'Local circumstances details','Evento':'Event','Fecha y hora':'Date and time','Altura':'Altitude','Azimut':'Azimuth','Cuenta atrás':'Countdown','Calcula un punto para mostrar los datos.':'Calculate a point to display the data.','Cálculo mediante Astronomy Engine. La trayectoria visual usa las posiciones topocéntricas reales del Sol y la Luna para las coordenadas elegidas. Los tiempos pueden diferir ligeramente de efemérides profesionales por refracción, ΔT y modelo del limbo lunar.':'Calculated using Astronomy Engine. The visual path uses the real topocentric positions of the Sun and Moon for the selected coordinates. Times may differ slightly from professional ephemerides due to refraction, ΔT, and the lunar limb model.','App diseñada por Álvaro Queizán (':'App designed by Álvaro Queizán (','Apoya este proyecto en':'Support this project on'
 };
 const STATIC_TEXT_REVERSE=Object.fromEntries(Object.entries(STATIC_TEXT).map(([a,b])=>[b,a]));
@@ -747,7 +747,10 @@ function announceCountdown(completionText=''){
       const elapsed=performance.now()-started;
       if(n>1)await sleep(Math.max(40,1000-elapsed));
     }
-    if(completionText&&soundEnabled)await speakPromise(completionText,{rate:.96});
+    if(completionText&&soundEnabled){
+      await attentionChime();
+      await speakPromise(completionText,{rate:.96});
+    }
   }).catch(()=>{});
   return announcementQueue;
 }
@@ -786,21 +789,29 @@ function loadAlertSettings(){
 function numberWord(n){return ({1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten'})[n]||String(n)}
 let obscurationMilestoneCache={key:'',values:{}};
 function obscurationMilestoneTimes(schedule){
-  const key=[currentLat,currentLon,schedule?.partial_begin,schedule?.peak,eclipse?.obscuration].join('|');
+  const key=[currentLat,currentLon,schedule?.partial_begin,schedule?.peak,schedule?.partial_end,eclipse?.obscuration].join('|');
   if(obscurationMilestoneCache.key===key)return obscurationMilestoneCache.values;
   const values={};
-  if(schedule&&Number.isFinite(schedule.partial_begin)&&Number.isFinite(schedule.peak)){
+  if(schedule&&Number.isFinite(schedule.partial_begin)&&Number.isFinite(schedule.peak)&&Number.isFinite(schedule.partial_end)){
     const peakGeometry=geometryAtVirtual(schedule.peak,schedule);
     const maximum=peakGeometry?.obscuration||0;
     for(const threshold of [.25,.5,.75]){
       if(maximum+1e-6<threshold)continue;
+      const pct=Math.round(threshold*100);
       let low=schedule.partial_begin,high=schedule.peak;
       for(let i=0;i<28;i++){
         const mid=(low+high)/2;
         const value=geometryAtVirtual(mid,schedule)?.obscuration||0;
         if(value>=threshold)high=mid;else low=mid;
       }
-      values[Math.round(threshold*100)]=high;
+      const rising=high;
+      low=schedule.peak;high=schedule.partial_end;
+      for(let i=0;i<28;i++){
+        const mid=(low+high)/2;
+        const value=geometryAtVirtual(mid,schedule)?.obscuration||0;
+        if(value<=threshold)high=mid;else low=mid;
+      }
+      values[pct]={rising,falling:high};
     }
   }
   obscurationMilestoneCache={key,values};
@@ -814,7 +825,8 @@ function buildAlertMomentsSeconds(schedule){
     if(Number.isFinite(target))moments.push([target-CHIME_LEAD,key,text,'normal']);
   };
   const addSequence=(eventTime,key,completionText='')=>{
-    if(Number.isFinite(eventTime))moments.push([eventTime-10-CHIME_LEAD,key,completionText,'sequence']);
+    const lead=10+CHIME_LEAD+(completionText?CHIME_LEAD:0);
+    if(Number.isFinite(eventTime))moments.push([eventTime-lead,key,completionText,'sequence']);
   };
   const c1=schedule.partial_begin;
   for(const seconds of [1800,600,300,60,30]){
@@ -827,7 +839,10 @@ function buildAlertMomentsSeconds(schedule){
   }
   const milestones=obscurationMilestoneTimes(schedule);
   for(const pct of [25,50,75]){
-    if(cfg[`progress_${pct}`]&&Number.isFinite(milestones[pct]))addNormal(milestones[pct],`progress_${pct}`,voiceLines[`progress_${pct}`]);
+    if(!cfg[`progress_${pct}`])continue;
+    const milestone=milestones[pct];
+    if(Number.isFinite(milestone?.rising))addNormal(milestone.rising,`progress_${pct}_rising`,voiceLines[`progress_${pct}`]);
+    if(Number.isFinite(milestone?.falling))addNormal(milestone.falling,`progress_${pct}_falling`,voiceLines[`progress_${pct}`]);
   }
   const c2=schedule.total_begin;
   const c2HasCountdown=hasTotality()&&Number.isFinite(c2)&&cfg.c2_countdown;
