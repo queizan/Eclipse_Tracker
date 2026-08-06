@@ -1,4 +1,4 @@
-const CACHE = 'eclipse26-v43';
+const CACHE = 'eclipse26-v44';
 const CORE = [
   './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './icon-192.png', './icon-512.png',
