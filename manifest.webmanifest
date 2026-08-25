@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Eclipse Tracker 26",
-  "short_name": "Eclipse Tracker 26",
-  "description": "Cronómetro local y simulador del eclipse solar del 12 de agosto de 2026.",
+  "name": "Eclipse Tracker",
+  "short_name": "Eclipse Tracker",
+  "description": "Selector, cronómetro y simulador de eclipses solares y lunares.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

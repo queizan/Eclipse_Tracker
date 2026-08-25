@@ -1,10 +1,13 @@
-# Eclipse 26 — GitHub Pages / iPhone / iPad
+# Eclipse Tracker 2.1
 
-1. Sube todos los archivos y carpetas de este ZIP a la raíz de un repositorio de GitHub.
-2. En GitHub abre **Settings → Pages**.
-3. En **Build and deployment**, selecciona **Deploy from a branch**.
-4. Selecciona la rama `main` y la carpeta `/ (root)`; pulsa **Save**.
-5. Abre en Safari la URL publicada por GitHub Pages.
-6. Pulsa **Compartir → Añadir a pantalla de inicio** y activa **Abrir como app web**.
+PWA para seguir dos eclipses:
 
-Si ya existía un icono antiguo que abría Chrome, elimínalo y vuelve a añadirlo desde Safari después de publicar esta versión.
+- Eclipse lunar parcial del 27–28 de agosto de 2026.
+- Eclipse solar total del 2 de agosto de 2027.
+
+Sube todos los archivos de esta carpeta a la raíz de GitHub Pages. Mantén también los dos archivos de audio y los dos mapas NASA.
+
+La aplicación solicita elegir eclipse al abrir. La geolocalización no se guarda.
+
+
+Mapas v2.3: interactivos con Leaflet/OpenStreetMap. La franja solar de totalidad usa coordenadas NASA GSFC; el mapa lunar calcula visibilidad a partir de P1/U1/máximo/U4/P4.

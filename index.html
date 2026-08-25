@@ -7,13 +7,14 @@
 <meta name="theme-color" content="#edf4ff" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Eclipse Tracker 26">
+<meta name="apple-mobile-web-app-title" content="Eclipse Tracker">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<title>Eclipse Tracker 26 — Cronómetro y simulador</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<title>Eclipse Tracker — Selector de eclipses</title>
 <script>
 (()=>{
   const root=document.documentElement;
@@ -240,10 +241,228 @@ html[data-theme="light"] #totalDuration.totality-remaining{color:#c65d00}
 @media(max-width:650px){.simcontrols.mobile-external{order:1}.stage{order:2}.timeline-card{order:3}.summary{order:4}.table-card{order:5}.sidebar{order:6}}
 .language-btn{width:42px;height:42px;min-width:42px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1;border-radius:10px}.language-btn:hover{transform:translateY(-1px)}
 .help-btn,.language-btn{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;border-radius:11px;font-size:18px}.help-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}.help-modal.open{display:flex}.help-backdrop{position:absolute;inset:0;background:#000a;backdrop-filter:blur(6px)}.help-dialog{position:relative;z-index:1;width:min(620px,100%);max-height:min(82vh,760px);overflow:auto;background:linear-gradient(180deg,#151c2c,#0d121d);border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 90px #000c;padding:24px}.help-dialog h2{margin:0 44px 18px 0}.help-close{position:absolute;right:14px;top:12px;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:25px;line-height:1;cursor:pointer}.help-steps{margin:0;padding-left:24px;display:grid;gap:14px}.help-steps li{padding-left:4px;color:var(--muted);line-height:1.5}.help-steps strong{color:var(--text)}.help-understood{width:100%;margin-top:20px}.help-modal.open~.app{overflow:hidden}html[data-theme="light"] .help-dialog{background:linear-gradient(180deg,#fff,#f4f7fb)}@media(max-width:650px){.help-modal{padding:10px}.help-dialog{padding:20px 16px;border-radius:16px;max-height:88vh}.help-dialog h2{font-size:20px}.help-steps{padding-left:20px;gap:12px}.help-steps li{font-size:14px}.help-btn,.language-btn{width:38px;height:38px}}
+
+/* Multi-eclipse selector (v2.1) */
+.event-picker{position:fixed;inset:0;z-index:1600;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(3,6,14,.92);backdrop-filter:blur(16px)}
+.event-picker.hidden{display:none}.event-picker-panel{width:min(980px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#151c2c,#0c111c);box-shadow:0 30px 100px #000d;padding:26px}.event-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.event-picker-head h2{margin:0 0 5px;font-size:28px}.event-picker-head p{margin:0;color:var(--muted)}.event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.event-card{border:1px solid var(--line);border-radius:18px;background:#0a0f1a;padding:18px;display:flex;flex-direction:column;gap:12px}.event-card .event-type{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:900}.event-card h3{margin:0;font-size:20px}.event-card p{margin:0;color:var(--muted);line-height:1.45;font-size:13px}.event-card-actions{margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:9px}.event-select{background:linear-gradient(135deg,#557cff,#795dff)}.event-info{min-width:118px}.event-menu-btn{width:42px;height:42px;min-width:42px;padding:0;display:inline-grid;place-items:center;border-radius:11px;font-size:17px}.event-info-modal{position:fixed;inset:0;z-index:1700;display:none;align-items:center;justify-content:center;padding:20px}.event-info-modal.open{display:flex}.event-info-backdrop{position:absolute;inset:0;background:#000b;backdrop-filter:blur(8px)}.event-info-dialog{position:relative;z-index:1;width:min(900px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#151c2c,#0c111c);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 100px #000d}.event-info-dialog h2{margin:0 44px 8px 0}.event-info-dialog p{color:var(--muted);line-height:1.5}.event-map{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#fff}.event-info-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:24px;cursor:pointer}.event-source{font-size:11px;color:var(--muted);margin-top:8px}
+html[data-theme="light"] .event-picker-panel,html[data-theme="light"] .event-info-dialog{background:linear-gradient(180deg,#fff,#f4f7fb)}html[data-theme="light"] .event-card{background:#fff}
+@media(max-width:720px){.event-picker{padding:10px}.event-picker-panel{padding:18px 14px;border-radius:18px}.event-picker-head h2{font-size:22px}.event-grid{grid-template-columns:1fr}.event-card-actions{grid-template-columns:1fr 1fr}.event-info-modal{padding:8px}.event-info-dialog{padding:16px 12px}.event-map{max-height:58vh}.event-menu-btn{width:38px;height:38px;min-width:38px}}
+/* Lunar eclipse visual engine */
+.lunar-visual{position:absolute;inset:0;display:none;overflow:hidden;pointer-events:none}.lunar-shadow-penumbra,.lunar-shadow-umbra{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}.lunar-shadow-penumbra{width:430px;height:430px;background:radial-gradient(circle,rgba(8,8,12,.22) 0 77%,rgba(18,18,25,.10) 86%,transparent 100%);border:1px solid rgba(255,255,255,.2);box-shadow:0 0 55px rgba(0,0,0,.35) inset}.lunar-shadow-umbra{width:240px;height:240px;background:radial-gradient(circle,#4a0909e8 0 64%,#651010cf 77%,#7a1d1d66 88%,transparent 100%);border:1px solid rgba(255,225,225,.28);box-shadow:0 0 45px rgba(128,12,12,.28)}.lunar-moon{position:absolute;left:50%;top:50%;width:96px;height:96px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 36% 30%,#e8e6df 0 10%,#a7a59e 18%,#d3d0c6 33%,#8f8e88 50%,#c9c6bc 68%,#97958e 85%,#d9d6cc 100%);box-shadow:0 0 12px #fff8,0 0 30px #dbe7ff44;filter:brightness(var(--lunar-brightness,1)) saturate(var(--lunar-saturation,1));will-change:transform,filter}.lunar-moon::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 28% 35%,#5f5e5a88 0 5%,transparent 6%),radial-gradient(circle at 62% 63%,#5e5b5788 0 7%,transparent 8%),radial-gradient(circle at 55% 29%,#73716c77 0 4%,transparent 5%),radial-gradient(circle at 39% 73%,#66635f66 0 6%,transparent 7%);mix-blend-mode:multiply}.lunar-moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(119,21,15,var(--lunar-red,.0));mix-blend-mode:multiply}.lunar-visibility{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:25;padding:6px 10px;border-radius:999px;background:#05070cbb;border:1px solid #ffffff22;color:#fff;font-size:11px;font-weight:800;display:none}.lunar-visibility.show{display:block}body[data-eclipse-mode="lunar2026"] .stage{background:radial-gradient(circle at 50% 50%,#101421 0,#05070d 54%,#010204 100%)!important}body[data-eclipse-mode="lunar2026"] .sun-disc,body[data-eclipse-mode="lunar2026"] .moon-disc,body[data-eclipse-mode="lunar2026"] .corona,body[data-eclipse-mode="lunar2026"] .prominence,body[data-eclipse-mode="lunar2026"] .beads,body[data-eclipse-mode="lunar2026"] .diamond{display:none!important}body[data-eclipse-mode="lunar2026"] .lunar-visual{display:block}body[data-eclipse-mode="lunar2026"] .stars{opacity:.62}body[data-eclipse-mode="lunar2026"] .stage.totality .stars{opacity:.62}.lunar-safe-note{display:none}body[data-eclipse-mode="lunar2026"] .solar-safety-note{display:none}body[data-eclipse-mode="lunar2026"] .lunar-safe-note{display:block}
+
+
+/* v2.9: quick preview timeline — line + handle only */
+.eclipse-preview{position:absolute;left:18px;right:18px;bottom:8px;z-index:39;height:22px;padding:0;background:transparent;border:0;box-shadow:none;display:flex;align-items:center;pointer-events:auto}
+.eclipse-preview[hidden]{display:none!important}
+.eclipse-preview input[type="range"]{--preview-pos:0%;appearance:none;-webkit-appearance:none;width:100%;height:18px;margin:0;padding:0;border:0!important;border-radius:0!important;outline:0;background:transparent!important;box-shadow:none!important;cursor:pointer}
+.eclipse-preview input[type="range"]::-webkit-slider-runnable-track{height:4px;border:0;border-radius:0;background:linear-gradient(to right,#ff2f78 0,#ff2f78 var(--preview-pos),#c5c9d1 var(--preview-pos),#c5c9d1 100%)}
+.eclipse-preview input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;border:0;background:#ff4d82;margin-top:-5px;box-shadow:none}
+.eclipse-preview input[type="range"]::-moz-range-track{height:4px;border:0;border-radius:0;background:#c5c9d1}
+.eclipse-preview input[type="range"]::-moz-range-progress{height:4px;background:#ff2f78}
+.eclipse-preview input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:0;background:#ff4d82;box-shadow:none}
+.stage.preview-below-horizon{filter:grayscale(1) saturate(.12) brightness(.72)}
+.stage.preview-below-horizon::before{content:"";position:absolute;inset:0;z-index:38;background:#777d8738;pointer-events:none}
+.stage.preview-below-horizon .stage-label::after{content:" · BAJO EL HORIZONTE";color:#d8dbe2;font-size:.72em}
+[data-theme="light"]{--simulation-light:#6847d9}
+[data-theme="light"] .btn.sun{background:linear-gradient(135deg,#6847d9,#8061e5)!important}
+[data-theme="light"] .stage.simulation-active{border-color:#6847d9!important;box-shadow:0 0 0 3px #6847d955,0 0 26px #6847d944,inset 0 0 0 1px #a894ef!important}
+[data-theme="light"] .stage.simulation-active::after{background:#6847d9!important;color:#fff!important}
+[data-theme="light"] .phase.active{border-color:#6847d9!important;box-shadow:0 0 0 2px #6847d933!important}
+[data-theme="light"] .phase.active .code,[data-theme="light"] .phase.active .count{color:#6847d9!important}
+[data-theme="light"] .eclipse-preview input[type="range"]::-webkit-slider-runnable-track{background:linear-gradient(to right,#6847d9 0,#6847d9 var(--preview-pos),#9ca3af var(--preview-pos),#9ca3af 100%)}
+[data-theme="light"] .eclipse-preview input[type="range"]::-webkit-slider-thumb{background:#6847d9}
+[data-theme="light"] .eclipse-preview input[type="range"]::-moz-range-progress{background:#6847d9}
+[data-theme="light"] .eclipse-preview input[type="range"]::-moz-range-thumb{background:#6847d9}
+
+.next-phase-date{margin-top:6px;font-size:.78rem;font-weight:700;opacity:.72}\n
+/* v3.1 lunar: Moon remains centered; eclipse shading crosses the lunar surface */
+#stage.lunar-mode #lunarMoon,.stage.lunar-mode #lunarMoon{
+ left:50%!important;top:54%!important;transform:translate(-50%,-50%)!important;z-index:12!important}
+#stage.lunar-mode #lunarPenumbra,#stage.lunar-mode #lunarUmbra,
+.stage.lunar-mode #lunarPenumbra,.stage.lunar-mode #lunarUmbra{opacity:0!important;visibility:hidden!important}
+#lunarMoon{--eclipse-dark:0;--eclipse-red:0}
+#lunarMoon::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:rgba(40,8,5,calc(.92 * var(--eclipse-dark)));
+ box-shadow:inset 0 0 50px rgba(110,20,8,calc(.8 * var(--eclipse-red)));
+ opacity:var(--eclipse-dark);transition:opacity .08s linear}
+
+/* v3.2 map styles restored from known-good v2.5 */
+.event-info-modal{position:fixed;inset:0;z-index:1700;display:none;align-items:center;justify-content:center;padding:20px}.event-info-modal.open{display:flex}.event-info-backdrop{position:absolute;inset:0;background:#000b;backdrop-filter:blur(8px)}.event-info-dialog{position:relative;z-index:1;width:min(900px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#151c2c,#0c111c);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 100px #000d}.event-info-dialog h2{margin:0 44px 8px 0}.event-info-dialog p{color:var(--muted);line-height:1.5}.event-map{display:block;width:100%;height:min(58vh,540px);min-height:360px;border-radius:14px;border:1px solid var(--line);background:#dfe9ef;overflow:hidden}.event-map-wrap{position:relative}.event-map-status{position:absolute;inset:0;z-index:500;display:grid;place-items:center;background:#0b101bcc;color:var(--muted);font-weight:800;border-radius:14px}.event-map-wrap.loaded .event-map-status{display:none}.event-map-legend{position:absolute;left:12px;bottom:12px;z-index:520;max-width:min(330px,calc(100% - 24px));padding:9px 10px;border-radius:11px;background:rgba(10,15,26,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);font-size:11px;color:#f4f7ff;line-height:1.35;pointer-events:none}.event-map-legend .legend-row{display:flex;align-items:center;gap:7px;margin:3px 0}.event-map-legend .legend-swatch{width:22px;height:9px;border-radius:999px;flex:0 0 auto}.event-map-legend .legend-line{width:24px;height:0;border-top:3px dashed #ff7043;flex:0 0 auto}.leaflet-container{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.event-map .leaflet-tile-pane{filter:saturate(.68) sepia(.08) brightness(1.05) contrast(.92)}.event-map .leaflet-control-zoom a{background:#101522;color:#fff;border-color:#273047}.event-map .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.78)}html[data-theme="light"] .event-map-legend{background:rgba(255,255,255,.92);color:#111827;border-color:#cfd8e6}html[data-theme="light"] .event-map-status{background:#f7f9fddd}.event-map-note{margin-top:8px;font-size:11px;color:var(--muted)}.event-info-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:24px;cursor:pointer}.event-source{font-size:11px;color:var(--muted);margin-top:8px}
+html[data-theme="light"] .event-picker-panel,html[data-theme="light"] .event-info-dialog{background:linear-gradient(180deg,#fff,#f4f7fb)}html[data-theme="light"] .event-card{background:#fff}
+@media(max-width:720px){.event-picker{padding:10px}.event-picker-panel{padding:18px 14px;border-radius:18px}.event-picker-head h2{font-size:22px}.event-grid{grid-template-columns:1fr}.event-card-actions{grid-template-columns:1fr 1fr}.event-info-modal{padding:8px}.event-info-dialog{padding:16px 12px}.event-map{height:52vh;min-height:320px}.event-menu-btn{width:38px;height:38px;min-width:38px}}
+
+.countdown-target{display:block;margin-top:7px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+
+/* v3.4 — lunar eclipse visual: same Moon size as solar eclipse */
+body[data-eclipse-mode="lunar2026"] .lunar-moon,
+#stage.lunar-mode #lunarMoon,
+.stage.lunar-mode #lunarMoon{
+  width:216px!important;
+  height:216px!important;
+  left:50%!important;
+  top:48%!important;
+  transform:translate(-50%,-50%)!important;
+  border-radius:50%!important;
+  background:
+    radial-gradient(circle at 35% 30%,
+      #f0f1f3 0%,
+      #d6d8dc 20%,
+      #aeb2b8 48%,
+      #8c9198 72%,
+      #72777e 100%)!important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.6),
+    0 0 16px rgba(230,235,245,.25)!important;
+  filter:none!important;
+  overflow:hidden!important;
+}
+
+/* Remove crater-style texture; keep it as a clean silver/grey disc */
+body[data-eclipse-mode="lunar2026"] .lunar-moon::before,
+#stage.lunar-mode #lunarMoon::before,
+.stage.lunar-mode #lunarMoon::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  border-radius:50%!important;
+  background:
+    radial-gradient(circle at 32% 28%,rgba(255,255,255,.18),transparent 34%),
+    radial-gradient(circle at 66% 70%,rgba(0,0,0,.10),transparent 42%)!important;
+  mix-blend-mode:normal!important;
+  pointer-events:none!important;
+}
+
+/* Eclipse shading remains on top of the Moon */
+body[data-eclipse-mode="lunar2026"] .lunar-moon::after,
+#stage.lunar-mode #lunarMoon::after,
+.stage.lunar-mode #lunarMoon::after{
+  border-radius:50%!important;
+}
+
+/* Keep the same apparent size on phone/tablet as the solar lunar disc */
+@media (max-width:650px){
+  body[data-eclipse-mode="lunar2026"] .lunar-moon,
+  #stage.lunar-mode #lunarMoon,
+  .stage.lunar-mode #lunarMoon{
+    width:216px!important;
+    height:216px!important;
+  }
+}
+
+
+/* v3.5 timeline */
+.eclipse-preview{position:absolute;left:22px;right:22px;bottom:12px;z-index:45;height:22px;display:flex;align-items:center;background:transparent!important;border:0!important;box-shadow:none!important}
+.eclipse-preview[hidden]{display:none!important}
+.eclipse-preview input[type="range"]{--preview-pos:0%;-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:0;padding:0;background:transparent!important;border:0!important;outline:0;box-shadow:none!important;cursor:pointer}
+.eclipse-preview input[type="range"]::-webkit-slider-runnable-track{height:4px;border:0;border-radius:2px;background:linear-gradient(to right,#ff2f78 0,#ff2f78 var(--preview-pos),rgba(255,255,255,.5) var(--preview-pos),rgba(255,255,255,.5) 100%)}
+.eclipse-preview input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;border:0;background:#ff4d82}
+.eclipse-preview input[type="range"]::-moz-range-track{height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.5)}
+.eclipse-preview input[type="range"]::-moz-range-progress{height:4px;background:#ff2f78}
+.eclipse-preview input[type="range"]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#ff4d82}
+html[data-theme="light"] .eclipse-preview input[type="range"]::-webkit-slider-runnable-track{background:linear-gradient(to right,#6847d9 0,#6847d9 var(--preview-pos),#a7adb7 var(--preview-pos),#a7adb7 100%)}
+html[data-theme="light"] .eclipse-preview input[type="range"]::-webkit-slider-thumb{background:#6847d9}
+html[data-theme="light"] .eclipse-preview input[type="range"]::-moz-range-progress{background:#6847d9}
+html[data-theme="light"] .eclipse-preview input[type="range"]::-moz-range-thumb{background:#6847d9}
+html[data-theme="light"] .eclipse-preview input[type="range"]::-moz-range-track{background:#a7adb7}
+
+
+/* v3.7 — lunar renderer: fixed Moon + moving Earth shadow */
+body[data-eclipse-mode="lunar2026"] .lunar-moon{
+  position:absolute!important;
+  left:50%!important;
+  top:48%!important;
+  width:216px!important;
+  height:216px!important;
+  transform:translate(-50%,-50%)!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  z-index:12!important;
+  background:radial-gradient(circle at 35% 30%,#f1f2f4 0%,#d2d5d9 24%,#a8adb3 52%,#858a91 78%,#6d7279 100%)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.65),0 0 18px rgba(225,232,245,.28)!important;
+  filter:none!important;
+}
+body[data-eclipse-mode="lunar2026"] .lunar-moon::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.16),transparent 35%),radial-gradient(circle at 66% 70%,rgba(0,0,0,.12),transparent 45%)!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+body[data-eclipse-mode="lunar2026"] .lunar-moon::after{display:none!important}
+
+.lunar-penumbra-mask,.lunar-umbra-mask{
+  position:absolute;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.lunar-penumbra-mask{
+  z-index:2;
+  background:rgba(18,20,25,.24);
+  box-shadow:inset 0 0 32px rgba(0,0,0,.22);
+}
+.lunar-umbra-mask{
+  z-index:3;
+  background:rgba(20,10,11,.86);
+  box-shadow:inset 0 0 45px rgba(95,14,8,.45);
+}
+.lunar-umbra-mask.deep{
+  background:rgba(72,13,9,.88);
+  box-shadow:inset 0 0 55px rgba(150,37,13,.62);
+}
+
+/* Outside the Moon, show only the moving shadow boundaries, like the reference */
+body[data-eclipse-mode="lunar2026"] #lunarPenumbra,
+body[data-eclipse-mode="lunar2026"] #lunarUmbra{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border:1px solid rgba(210,215,225,.52)!important;
+  z-index:8!important;
+}
+body[data-eclipse-mode="lunar2026"] #lunarUmbra{
+  border-color:rgba(225,228,235,.68)!important;
+}
+
 </style>
 </head>
-<body><div class="app">
-<header class="topbar"><div class="brand"><div class="logo"></div><div><h1>Eclipse Tracker 26</h1><small>12 de agosto de 2026 · cronómetro local</small></div></div><div class="theme-wrap"><button class="btn ghost language-btn" id="languageToggle" type="button" aria-label="Cambiar idioma a inglés" title="Cambiar idioma">💬</button><button class="btn ghost help-btn" id="helpToggle" type="button" aria-label="Cómo usar la aplicación" title="Cómo usar la aplicación">?</button><button class="btn ghost theme-btn" id="themeToggle" type="button" aria-pressed="false">☀️ Modo claro</button><div id="now" class="live">--:--:--</div></div></header>
+<body data-eclipse-mode="solar2027">
+<div class="event-picker" id="eventPicker" aria-modal="true" role="dialog">
+  <section class="event-picker-panel">
+    <div class="event-picker-head"><div><h2 id="eventPickerTitle">¿Qué eclipse quieres seguir?</h2><p id="eventPickerText">Selecciona un evento. Podrás volver a este menú desde el botón ☰.</p></div></div>
+    <div class="event-grid">
+      <article class="event-card">
+        <div class="event-type" id="lunarPickerType">Eclipse lunar parcial</div><h3 id="lunarPickerDate">27–28 agosto 2026</h3>
+        <p id="lunarPickerDesc">La Luna atraviesa la penumbra y la umbra de la Tierra. Eclipse parcial muy profundo, visible desde gran parte de América, Europa y África.</p>
+        <div class="event-card-actions"><button class="btn event-select" id="lunarPickerSelect" type="button" data-select-eclipse="lunar2026">Seguir eclipse</button><button class="btn ghost event-info" id="lunarPickerInfo" type="button" data-event-info="lunar2026">+ Información</button></div>
+      </article>
+      <article class="event-card">
+        <div class="event-type">Eclipse solar total</div><h3>2 agosto 2027</h3>
+        <p>La franja de totalidad cruza el sur de España, norte de África y Oriente Próximo. La simulación adapta la trayectoria a tus coordenadas.</p>
+        <div class="event-card-actions"><button class="btn event-select" id="solarPickerSelect" type="button" data-select-eclipse="solar2027">Seguir eclipse</button><button class="btn ghost event-info" id="solarPickerInfo" type="button" data-event-info="solar2027">+ Información</button></div>
+      </article>
+    </div>
+  </section>
+</div>
+<div class="event-info-modal" id="eventInfoModal" aria-hidden="true">
+  <div class="event-info-backdrop" data-event-info-close></div>
+  <section class="event-info-dialog" role="dialog" aria-modal="true" aria-labelledby="eventInfoTitle">
+    <button class="event-info-close" id="eventInfoClose" type="button" aria-label="Cerrar">×</button>
+    <h2 id="eventInfoTitle">Información del eclipse</h2><p id="eventInfoText"></p>
+    <div class="event-map-wrap" id="eventInfoMapWrap">
+      <div class="event-map-status" id="eventInfoMapStatus">Cargando mapa…</div>
+      <div id="eventInteractiveMap" class="event-map" role="application" aria-label="Mapa interactivo del eclipse"></div>
+      <div id="eventMapLegend" class="event-map-legend"></div>
+    </div>
+    <div class="event-source" id="eventInfoSource"></div>
+  </section>
+</div>
+<div class="app">
+<header class="topbar"><div class="brand"><div class="logo"></div><div><h1 id="appBrandTitle">Eclipse Tracker</h1><small id="appEventSubtitle">Selecciona un eclipse</small></div></div><div class="theme-wrap"><button class="btn ghost event-menu-btn" id="eventMenuToggle" type="button" aria-label="Elegir eclipse" title="Elegir eclipse">☰</button><button class="btn ghost language-btn" id="languageToggle" type="button" aria-label="Cambiar idioma a inglés" title="Cambiar idioma">💬</button><button class="btn ghost help-btn" id="helpToggle" type="button" aria-label="Cómo usar la aplicación" title="Cómo usar la aplicación">?</button><button class="btn ghost theme-btn" id="themeToggle" type="button" aria-pressed="false">☀️ Modo claro</button><div id="now" class="live">--:--:--</div></div></header>
 <div class="grid">
 <aside class="card sidebar">
 <h2 style="margin:0 0 4px">Punto de observación</h2><div style="color:var(--muted);font-size:13px">Introduce unas coordenadas o usa la ubicación actual. La aplicación no guarda ubicaciones.</div>
@@ -252,7 +471,7 @@ html[data-theme="light"] #totalDuration.totality-remaining{color:#c65d00}
 <div class="actions"><button class="btn primary wide" id="calculate">Calcular eclipse</button><button class="btn ghost wide" id="locate">Usar mi ubicación</button></div>
 <div id="status" class="status">Introduce unas coordenadas o pulsa “Usar mi ubicación”.</div>
 <div class="notice"><b>Privacidad:</b> la aplicación no guarda las coordenadas, la altitud ni el historial de puntos en el dispositivo.</div>
-<div class="notice"><b>Seguridad ocular:</b> No mire directamente al Sol sin protección solar adecuada. Utilice únicamente gafas para eclipses o visores solares en perfecto estado que cumplan la norma ISO 12312-2 y siga siempre las instrucciones del fabricante. Las gafas de sol convencionales no ofrecen protección suficiente. Para telescopios, cámaras o prismáticos, utilice filtros solares específicos correctamente instalados en la parte frontal del instrumento. Esta aplicación es solo una herramienta informativa y no sustituye las instrucciones del fabricante ni el asesoramiento de profesionales. El usuario es responsable de comprobar el estado, la autenticidad y el uso correcto de sus gafas y filtros.<br><br><b>Advertencia:</b> Nunca mire al Sol a través de una cámara, telescopio o prismáticos usando únicamente gafas para eclipses. La luz concentrada puede atravesar el visor y causar lesiones oculares graves.</div>
+<div class="notice solar-safety-note"><b>Seguridad ocular:</b> No mire directamente al Sol sin protección solar adecuada. Utilice únicamente gafas para eclipses o visores solares en perfecto estado que cumplan la norma ISO 12312-2 y siga siempre las instrucciones del fabricante. Las gafas de sol convencionales no ofrecen protección suficiente. Para telescopios, cámaras o prismáticos, utilice filtros solares específicos correctamente instalados en la parte frontal del instrumento. Esta aplicación es solo una herramienta informativa y no sustituye las instrucciones del fabricante ni el asesoramiento de profesionales. El usuario es responsable de comprobar el estado, la autenticidad y el uso correcto de sus gafas y filtros.<br><br><b>Advertencia:</b> Nunca mire al Sol a través de una cámara, telescopio o prismáticos usando únicamente gafas para eclipses. La luz concentrada puede atravesar el visor y causar lesiones oculares graves.</div><div class="notice lunar-safe-note"><b>Observación lunar:</b> Un eclipse lunar puede observarse directamente a simple vista, con prismáticos o telescopio sin filtros solares. Comprueba que la Luna esté sobre el horizonte desde tu ubicación para cada fase.</div>
 <details class="alert-settings" id="alertSettings">
   <summary>🔊 Avisos de voz y pantalla</summary>
   <div class="alert-settings-body">
@@ -287,8 +506,11 @@ html[data-theme="light"] #totalDuration.totality-remaining{color:#c65d00}
 </aside>
 <main class="main">
 <section class="card hero">
-<div class="stage" id="stage"><div class="stars"></div><div class="corona"></div><div class="prominence"></div><div class="sun-disc"></div><div class="moon-disc" id="moon"></div><div class="beads" id="beads"><i></i><i></i><i></i><i></i></div><div class="diamond"></div><div class="simcontrols"><button class="btn live-ready" id="readyLive" type="button">READY · tiempo real</button><button class="btn sun" id="simulate">Full simulation from now</button><button class="btn ghost" id="simulateC2">Simulate C2</button><button class="btn ghost" id="pause">Pause</button><button class="btn ghost" id="soundToggle">Voice alerts: on</button></div><div class="sim-hud"><div class="sim-time" id="simTime">00:00:00</div><div class="sim-percent" id="simPercent">Eclipse 0.0%</div></div><div class="stage-label" id="stageLabel">Eclipse parcial</div></div>
-<div class="summary"><div><div style="color:var(--accent);font-size:12px;font-weight:900;text-transform:uppercase">Próxima fase</div><h2 id="locationTitle">Coordenadas sin calcular</h2></div><div class="bigclock"><div class="kicker" id="nextName">Cuenta atrás hasta C1</div><strong id="countdown">--:--:--</strong></div><div class="metrics"><div class="metric"><span>Tipo local</span><strong id="kind">—</strong></div><div class="metric"><span>Obscuración máxima</span><strong id="obscuration">—</strong></div><div class="metric"><span>Duración totalidad</span><strong id="totalDuration">—</strong></div><div class="metric"><span>Altura al máximo</span><strong id="altitude">—</strong></div><div class="metric" id="liveAltitudeCard"><span>Altitud actual</span><strong id="liveAltitude">—</strong><small id="liveAltitudeNote">Altura real del Sol ahora</small></div><div class="metric"><span>Azimut al máximo</span><strong id="azimuth">—</strong></div><div class="metric"><span>Duración completa</span><strong id="fullDuration">—</strong></div></div></div>
+<div class="stage" id="stage"><div class="stars"></div><div class="lunar-visual" id="lunarVisual"><div class="lunar-moon" id="lunarMoon"></div><div class="lunar-shadow-penumbra" id="lunarPenumbra"></div><div class="lunar-shadow-umbra" id="lunarUmbra"></div><div class="lunar-visibility" id="lunarVisibility">Luna bajo el horizonte</div></div><div class="corona"></div><div class="prominence"></div><div class="sun-disc"></div><div class="moon-disc" id="moon"></div><div class="beads" id="beads"><i></i><i></i><i></i><i></i></div><div class="diamond"></div><div class="simcontrols"><button class="btn live-ready" id="readyLive" type="button">READY · tiempo real</button><button class="btn sun" id="simulate">Full simulation from now</button><button class="btn ghost" id="simulateC2">Simulate C2</button><button class="btn ghost" id="pause">Pause</button><button class="btn ghost" id="soundToggle">Voice alerts: on</button></div><div class="sim-hud"><div class="sim-time" id="simTime">00:00:00</div><div class="sim-percent" id="simPercent">Eclipse 0.0%</div></div><div class="stage-label" id="stageLabel">Eclipse parcial</div>
+<div class="eclipse-preview" id="eclipsePreview" style="display:none">
+  <input id="eclipsePreviewRange" type="range" min="0" max="1000" value="0" step="1" aria-label="Vista rápida del eclipse">
+</div></div>
+<div class="summary"><div><div style="color:var(--accent);font-size:12px;font-weight:900;text-transform:uppercase">Próxima fase</div><h2 id="locationTitle">Coordenadas sin calcular</h2></div><div class="bigclock"><div class="kicker" id="nextName">Cuenta atrás hasta C1</div><strong id="countdown">--:--:--</strong><small class="countdown-target" id="countdownTarget">—</small></div><div class="metrics"><div class="metric"><span>Tipo local</span><strong id="kind">—</strong></div><div class="metric"><span id="metricObscLabel">Obscuración máxima</span><strong id="obscuration">—</strong></div><div class="metric"><span id="metricDurationLabel">Duración totalidad</span><strong id="totalDuration">—</strong></div><div class="metric"><span id="metricPeakAltLabel">Altura al máximo</span><strong id="altitude">—</strong></div><div class="metric" id="liveAltitudeCard"><span id="metricCurrentAltLabel">Altitud actual</span><strong id="liveAltitude">—</strong><small id="liveAltitudeNote">Altura real del Sol ahora</small></div><div class="metric"><span id="metricPeakAzLabel">Azimut al máximo</span><strong id="azimuth">—</strong></div><div class="metric"><span id="metricFullDurationLabel">Duración completa</span><strong id="fullDuration">—</strong></div></div></div>
 </section>
 <section class="card timeline-card"><div class="timeline-head"><div><h2 style="margin:0">Fases del eclipse</h2><div style="color:var(--muted);font-size:13px">Hora local del punto seleccionado</div></div><button class="btn ghost" id="resetSim">Reiniciar visualización</button></div><div id="timeline" class="timeline"></div><div class="progress"><i id="progressBar"></i></div></section>
 <section class="card table-card"><h2 style="margin-top:0">Detalle de circunstancias locales</h2><table class="table"><thead><tr><th>Evento</th><th>Fecha y hora</th><th>Altura</th><th>Azimut</th><th>Cuenta atrás</th></tr></thead><tbody id="detailBody"><tr><td colspan="5" style="color:var(--muted)">Calcula un punto para mostrar los datos.</td></tr></tbody></table><div style="margin-top:12px;color:var(--muted);font-size:12px">Cálculo mediante Astronomy Engine. La trayectoria visual usa las posiciones topocéntricas reales del Sol y la Luna para las coordenadas elegidas. Los tiempos pueden diferir ligeramente de efemérides profesionales por refracción, ΔT y modelo del limbo lunar.</div></section>
@@ -298,7 +520,7 @@ html[data-theme="light"] #totalDuration.totality-remaining{color:#c65d00}
   <div class="help-backdrop" data-help-close></div>
   <section class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <button class="help-close" id="helpClose" type="button" aria-label="Cerrar">×</button>
-    <h2 id="helpTitle">Cómo usar Eclipse Tracker 26</h2>
+    <h2 id="helpTitle">Cómo usar Eclipse Tracker 27</h2>
     <ol class="help-steps">
       <li><strong id="helpStep1Title">Selecciona tu ubicación.</strong> <span id="helpStep1Text">Usa “Mi ubicación” o pega las coordenadas de Google Maps y pulsa “Calcular eclipse”.</span></li>
       <li><strong id="helpStep2Title">Prueba una simulación.</strong> <span id="helpStep2Text">Usa “Full simulation from now” para el eclipse completo o “Simulate C2” para probar el comienzo de la totalidad.</span></li>
@@ -328,26 +550,62 @@ html[data-theme="light"] #totalDuration.totality-remaining{color:#c65d00}
   </div>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
 'use strict';
 const I18N={
   es:{
-    title:'Eclipse Tracker 26 — Cronómetro y simulador',subtitle:'12 de agosto de 2026 · cronómetro local',themeLight:'☀️ Modo claro',themeDark:'🌙 Modo oscuro',themeToLight:'Activar modo claro',themeToDark:'Activar modo oscuro',langLabel:'Cambiar idioma a inglés',helpLabel:'Cómo usar la aplicación',helpTitle:'Cómo usar Eclipse Tracker 26',helpClose:'Cerrar',helpUnderstood:'Entendido',helpSteps:[['Selecciona tu ubicación.','Usa “Mi ubicación” o pega las coordenadas de Google Maps y pulsa “Calcular eclipse”.'],['Prueba una simulación.','Usa “Full simulation from now” para el eclipse completo o “Simulate C2” para probar el comienzo de la totalidad.'],['Activa el seguimiento real.','Cuando estés preparado, pulsa “READY · tiempo real”. La aplicación seguirá el eclipse y actualizará las cuentas atrás.'],['Comprueba el sonido.','Pulsa “Probar señal y voz” y verifica que se escuchen el pitido y el aviso hablado.'],['Consulta las fases.','Revisa C1, C2, máximo, C3 y C4, además de la ocultación, la altura del Sol y el tiempo restante.'],['Añade la app a tu pantalla de inicio.','En iPhone o iPad, abre el menú Compartir y pulsa “Añadir a pantalla de inicio”. En Android, usa el menú del navegador y selecciona “Instalar aplicación” o “Añadir a pantalla de inicio”.']],
+    title:'Eclipse Tracker — Cronómetro y simulador',subtitle:'Selecciona un eclipse · cronómetro local',themeLight:'☀️ Modo claro',themeDark:'🌙 Modo oscuro',themeToLight:'Activar modo claro',themeToDark:'Activar modo oscuro',langLabel:'Cambiar idioma a inglés',helpLabel:'Cómo usar la aplicación',helpTitle:'Cómo usar Eclipse Tracker',helpClose:'Cerrar',helpUnderstood:'Entendido',helpSteps:[['Selecciona tu ubicación.','Usa “Mi ubicación” o pega las coordenadas de Google Maps y pulsa “Calcular eclipse”.'],['Prueba una simulación.','Usa “Full simulation from now” para el eclipse completo o “Simulate C2” para probar el comienzo de la totalidad.'],['Activa el seguimiento real.','Cuando estés preparado, pulsa “READY · tiempo real”. La aplicación seguirá el eclipse y actualizará las cuentas atrás.'],['Comprueba el sonido.','Pulsa “Probar señal y voz” y verifica que se escuchen el pitido y el aviso hablado.'],['Consulta las fases.','Revisa C1, C2, máximo, C3 y C4, además de la ocultación, la altura del Sol y el tiempo restante.'],['Añade la app a tu pantalla de inicio.','En iPhone o iPad, abre el menú Compartir y pulsa “Añadir a pantalla de inicio”. En Android, usa el menú del navegador y selecciona “Instalar aplicación” o “Añadir a pantalla de inicio”.']],
     noTotality:'Sin totalidad',partial:'Parcial',total:'Total',annular:'Anular',eclipsePercent:'% del eclipse',ready:'READY · tiempo real',stopLive:'DETENER LIVE',pause:'Pause',resume:'Resume',voiceOn:'Voice alerts: on',voiceOff:'Voice alerts: off',
     simC2:'Simulate C2',simAnnular:'Simulate annularity',simMaximum:'Simulate maximum',countdownTo:'Cuenta atrás hasta',sinceC4:'Tiempo desde C4 · eclipse finalizado',currentSun:'Altura real del Sol ahora',calculateStart:'Calcula un punto para comenzar',
     labels:{partial_begin:['C1','Inicio parcial'],total_begin:['C2','Inicio totalidad'],peak:['MAX','Máximo'],total_end:['C3','Fin totalidad'],partial_end:['C4','Fin parcial']},
     stageBefore:'Cuenta atrás para C1',stageTotal:'Totalidad · corona solar',stageAnnular:'Anularidad',stageGrowing:'Eclipse parcial · fase creciente',stageDecreasing:'Eclipse parcial · fase decreciente',stageEnded:'Eclipse finalizado'
   },
   en:{
-    title:'Eclipse Tracker 26 — Timer and simulator',subtitle:'12 August 2026 · local timer',themeLight:'☀️ Light mode',themeDark:'🌙 Dark mode',themeToLight:'Enable light mode',themeToDark:'Enable dark mode',langLabel:'Switch language to Spanish',helpLabel:'How to use the application',helpTitle:'How to use Eclipse Tracker 26',helpClose:'Close',helpUnderstood:'Got it',helpSteps:[['Select your location.','Use “My location” or paste Google Maps coordinates, then press “Calculate eclipse”.'],['Test a simulation.','Use “Full simulation from now” for the complete eclipse or “Simulate C2” to test the beginning of totality.'],['Start real-time tracking.','When you are ready, press “READY · real time”. The application will track the eclipse and update the countdowns.'],['Check the sound.','Press “Test signal and voice” and make sure you hear both the attention tone and the spoken alert.'],['Review the phases.','Check C1, C2, maximum, C3 and C4, together with obscuration, Sun altitude and remaining time.'],['Add the app to your Home Screen.','On iPhone or iPad, open the Share menu and tap “Add to Home Screen”. On Android, open the browser menu and select “Install app” or “Add to Home screen”.']],
+    title:'Eclipse Tracker — Timer and simulator',subtitle:'Select an eclipse · local timer',themeLight:'☀️ Light mode',themeDark:'🌙 Dark mode',themeToLight:'Enable light mode',themeToDark:'Enable dark mode',langLabel:'Switch language to Spanish',helpLabel:'How to use the application',helpTitle:'How to use Eclipse Tracker',helpClose:'Close',helpUnderstood:'Got it',helpSteps:[['Select your location.','Use “My location” or paste Google Maps coordinates, then press “Calculate eclipse”.'],['Test a simulation.','Use “Full simulation from now” for the complete eclipse or “Simulate C2” to test the beginning of totality.'],['Start real-time tracking.','When you are ready, press “READY · real time”. The application will track the eclipse and update the countdowns.'],['Check the sound.','Press “Test signal and voice” and make sure you hear both the attention tone and the spoken alert.'],['Review the phases.','Check C1, C2, maximum, C3 and C4, together with obscuration, Sun altitude and remaining time.'],['Add the app to your Home Screen.','On iPhone or iPad, open the Share menu and tap “Add to Home Screen”. On Android, open the browser menu and select “Install app” or “Add to Home screen”.']],
     noTotality:'No totality',partial:'Partial',total:'Total',annular:'Annular',eclipsePercent:'% eclipse',ready:'READY · real time',stopLive:'STOP LIVE',pause:'Pause',resume:'Resume',voiceOn:'Voice alerts: on',voiceOff:'Voice alerts: off',
     simC2:'Simulate C2',simAnnular:'Simulate annularity',simMaximum:'Simulate maximum',countdownTo:'Countdown to',sinceC4:'Time since C4 · eclipse ended',currentSun:'Current Sun altitude',calculateStart:'Calculate a location to begin',
     labels:{partial_begin:['C1','Partial begins'],total_begin:['C2','Totality begins'],peak:['MAX','Maximum'],total_end:['C3','Totality ends'],partial_end:['C4','Partial ends']},
     stageBefore:'Countdown to C1',stageTotal:'Totality · solar corona',stageAnnular:'Annularity',stageGrowing:'Partial eclipse · increasing phase',stageDecreasing:'Partial eclipse · decreasing phase',stageEnded:'Eclipse ended'
   }
 };
-let appLanguage='es';
+let appLanguage='es';let selectedEclipseMode='solar2027';let lunarRawEclipse=null;
+
+// v3.3 — restored eclipse-mode controller (accidentally removed in a previous merge).
+function setModeText(){
+  const lunar=selectedEclipseMode==='lunar2026';
+  document.body.dataset.eclipseMode=selectedEclipseMode;
+  const sim2=$('#simulateC2');
+  if(sim2)sim2.textContent=lunar?(appLanguage==='en'?'Simulate U1':'Simular U1'):(appLanguage==='en'?'Simulate C2':'Simular C2');
+  const title=document.querySelector('.brand h1');
+  if(title)title.textContent='Eclipse Tracker';
+  // Phase labels are mode-specific.
+  const phaseLabels=lunar
+    ? (appLanguage==='en'
+      ? {partial_begin:['P1','Penumbral begins'],total_begin:['U1','Partial begins'],peak:['MAX','Maximum'],total_end:['U4','Partial ends'],partial_end:['P4','Penumbral ends']}
+      : {partial_begin:['P1','Comienza penumbra'],total_begin:['U1','Comienza parcial'],peak:['MAX','Máximo'],total_end:['U4','Termina parcial'],partial_end:['P4','Termina penumbra']})
+    : (appLanguage==='en'
+      ? {partial_begin:['C1','Partial begins'],total_begin:['C2','Totality begins'],peak:['MAX','Maximum'],total_end:['C3','Totality ends'],partial_end:['C4','Partial ends']}
+      : {partial_begin:['C1','Comienza parcial'],total_begin:['C2','Comienza totalidad'],peak:['MAX','Máximo'],total_end:['C3','Termina totalidad'],partial_end:['C4','Termina parcial']});
+  if(I18N?.[appLanguage]) I18N[appLanguage].labels=phaseLabels;
+}
+function selectEclipseMode(mode){
+  if(mode!=='lunar2026'&&mode!=='solar2027')return;
+  selectedEclipseMode=mode;
+  document.body.dataset.eclipseMode=mode;
+  eclipse=null;events=[];observer=null;currentLat=null;currentLon=null;lunarRawEclipse=null;
+  try{resetSimulation()}catch(_){}
+  setModeText();
+  const picker=$('#eventPicker');if(picker)picker.classList.add('hidden');
+  const modal=$('#eventInfoModal');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+  const c=$('#coordinates');if(c)c.value='';
+  const e=$('#elev');if(e)e.value='';
+  const timeline=$('#timeline');if(timeline)timeline.innerHTML='';
+  const preview=$('#eclipsePreview');if(preview)preview.hidden=true;
+  setStatus(appLanguage==='en'?'Select your observing location.':'Selecciona tu punto de observación.','info');
+}
+
 const STATIC_TEXT={
 'Punto de observación':'Observation point','Introduce unas coordenadas o usa la ubicación actual. La aplicación no guarda ubicaciones.':'Enter coordinates or use your current location. The application does not save locations.','Coordenadas de Google Maps':'Google Maps coordinates','Pega latitud y longitud juntas, separadas por coma. Los datos permanecen únicamente durante esta sesión.':'Paste latitude and longitude together, separated by a comma. The data remains only for this session.','Altitud y zona horaria':'Altitude and time zone','España peninsular':'Mainland Spain','Canarias':'Canary Islands','Islandia':'Iceland','Calcular eclipse':'Calculate eclipse','Usar mi ubicación':'Use my location','Introduce unas coordenadas o pulsa “Usar mi ubicación”.':'Enter coordinates or select “Use my location”.',
 'Privacidad:':'Privacy:','la aplicación no guarda las coordenadas, la altitud ni el historial de puntos en el dispositivo.':'the application does not save coordinates, altitude, or location history on the device.','Seguridad ocular:':'Eye safety:','No mire directamente al Sol sin protección solar adecuada. Utilice únicamente gafas para eclipses o visores solares en perfecto estado que cumplan la norma ISO 12312-2 y siga siempre las instrucciones del fabricante. Las gafas de sol convencionales no ofrecen protección suficiente. Para telescopios, cámaras o prismáticos, utilice filtros solares específicos correctamente instalados en la parte frontal del instrumento. Esta aplicación es solo una herramienta informativa y no sustituye las instrucciones del fabricante ni el asesoramiento de profesionales. El usuario es responsable de comprobar el estado, la autenticidad y el uso correcto de sus gafas y filtros.':'Never look directly at the Sun without suitable solar protection. Use only eclipse glasses or solar viewers in perfect condition that comply with ISO 12312-2, and always follow the manufacturer’s instructions. Ordinary sunglasses do not provide sufficient protection. For telescopes, cameras, or binoculars, use dedicated solar filters correctly installed at the front of the instrument. This application is an informational tool only and does not replace manufacturer instructions or professional advice. The user is responsible for checking the condition, authenticity, and correct use of glasses and filters.','Advertencia:':'Warning:','Nunca mire al Sol a través de una cámara, telescopio o prismáticos usando únicamente gafas para eclipses. La luz concentrada puede atravesar el visor y causar lesiones oculares graves.':'Never look at the Sun through a camera, telescope, or binoculars while wearing only eclipse glasses. Concentrated sunlight can pass through the viewer and cause severe eye injury.',
@@ -381,7 +639,7 @@ function applyLanguage(lang,{persist=true,refresh=true}={}){
   refreshThemeButton();
   const sb=document.querySelector('#soundToggle');if(sb)sb.textContent=soundEnabled?tr('voiceOn'):tr('voiceOff');
   const pb=document.querySelector('#pause');if(pb)pb.textContent=simPaused?tr('resume'):tr('pause');
-  if(refresh){if(eclipse&&Number.isFinite(currentLat)&&Number.isFinite(currentLon))render(currentLat,currentLon);else resetSimulation();}
+  setModeText();if(refresh){if(eclipse&&Number.isFinite(currentLat)&&Number.isFinite(currentLon))render(currentLat,currentLon);else resetSimulation();}
 }
 function toggleLanguage(){applyLanguage(appLanguage==='es'?'en':'es')}
 function loadLanguage({refresh=true}={}){let saved='es';try{saved=localStorage.getItem('eclipse26-language')||'es'}catch(_){}applyLanguage(saved,{persist:false,refresh})}
@@ -389,9 +647,17 @@ const $=s=>document.querySelector(s);let eclipse=null,events=[],observer=null,cu
 const activeUtterances=new Set();let speechPrimed=false,preferredVoice=null,locating=false,voiceBuffer=null,voiceBufferPromise=null,activeVoiceSource=null,audioKeepAlive=null,audioToken=0;const ATTENTION_SPRITE={start:92.5562358276644,duration:2};
 const VOICE_SPRITE={"live_ready":{"start":0.0,"duration":2.026439909297052,"text":"Live eclipse tracking is ready."},"start":{"start":2.246439909297052,"duration":2.6388208616780044,"text":"Real-time eclipse simulation started."},"sim_c2":{"start":5.105260770975057,"duration":3.2341496598639456,"text":"Real-time second contact simulation started."},"sim_partial":{"start":8.559410430839002,"duration":5.507891156462585,"text":"Real-time local maximum simulation started. This location has a partial eclipse."},"voice_enabled":{"start":14.287301587301588,"duration":1.6531519274376418,"text":"Voice alerts enabled."},"test":{"start":16.160453514739228,"duration":3.7988208616780046,"text":"Attention alert. Voice notification test successful."},"c1_1800":{"start":20.179274376417233,"duration":3.974421768707483,"text":"T minus thirty minutes. Thirty minutes to first contact."},"c1_600":{"start":24.37369614512472,"duration":3.732607709750567,"text":"T minus ten minutes. Ten minutes to first contact."},"c1_300":{"start":28.326303854875285,"duration":3.8380498866213153,"text":"T minus five minutes. Five minutes to first contact."},"c1_60":{"start":32.3843537414966,"duration":3.4951473922902494,"text":"T minus one minute. One minute to first contact."},"c1_30":{"start":36.099501133786845,"duration":4.258185941043084,"text":"T minus thirty seconds. Thirty seconds to first contact."},"c1_10":{"start":40.57768707482993,"duration":4.057006802721088,"text":"T minus ten seconds. Ten seconds to first contact."},"c2_600":{"start":44.85469387755102,"duration":3.4207256235827663,"text":"T minus ten minutes. Ten minutes to totality."},"c2_300":{"start":48.49541950113379,"duration":3.5309750566893423,"text":"T minus five minutes. Five minutes to totality."},"c2_60":{"start":52.24639455782313,"duration":3.187981859410431,"text":"T minus one minute. One minute to totality."},"c2_30":{"start":55.65437641723356,"duration":3.954421768707483,"text":"T minus thirty seconds. Thirty seconds to totality."},"progress_25":{"start":59.82879818594105,"duration":2.685170068027211,"text":"Twenty-five percent of the Sun is covered."},"progress_50":{"start":62.73396825396826,"duration":2.289433106575964,"text":"Fifty percent of the Sun is covered."},"progress_75":{"start":65.24340136054421,"duration":2.719365079365079,"text":"Seventy-five percent of the Sun is covered."},"progress_90":{"start":94.7762358276644,"duration":2.573151927437642,"text":"Ninety percent of the Sun is covered."},"partial_begin":{"start":68.1827664399093,"duration":3.2879818594104306,"text":"First contact. The partial eclipse begins."},"total_begin":{"start":71.69074829931972,"duration":3.2137414965986393,"text":"Second contact. Totality begins now."},"peak":{"start":75.12448979591836,"duration":1.411156462585034,"text":"Maximum eclipse."},"total_end":{"start":76.7556462585034,"duration":2.886349206349206,"text":"Third contact. Totality has ended."},"partial_end":{"start":79.86199546485261,"duration":2.8444444444444446,"text":"Fourth contact. The eclipse has ended."},"number_1":{"start":82.92643990929706,"duration":0.683219954648526,"text":"One"},"number_2":{"start":83.82965986394558,"duration":0.6705668934240363,"text":"Two"},"number_3":{"start":84.72022675736962,"duration":0.6657142857142857,"text":"Three"},"number_4":{"start":85.6059410430839,"duration":0.7120634920634921,"text":"Four"},"number_5":{"start":86.5380045351474,"duration":0.7814965986394558,"text":"Five"},"number_6":{"start":87.53950113378684,"duration":0.7511111111111111,"text":"Six"},"number_7":{"start":88.51061224489796,"duration":0.8011791383219955,"text":"Seven"},"number_8":{"start":89.53179138321995,"duration":0.61859410430839,"text":"Eight"},"number_9":{"start":90.37038548752834,"duration":0.7579138321995464,"text":"Nine"},"number_10":{"start":91.34829931972789,"duration":0.687936507936508,"text":"Ten"}};
 const VOICE_TEXT_TO_KEY=Object.fromEntries(Object.entries(VOICE_SPRITE).map(([key,item])=>[item.text,key]));
+const LUNAR_VOICE_SPRITE={"sim_c2_lunar":{"start":0.0,"duration":3.456825396825397,"text":"Real-time partial lunar eclipse simulation started."},"c1_1800":{"start":3.676825396825397,"duration":4.174421768707483,"text":"T minus thirty minutes. Thirty minutes to the penumbral eclipse."},"c1_600":{"start":8.071247165532881,"duration":4.070839002267574,"text":"T minus ten minutes. Ten minutes to the penumbral eclipse."},"c1_300":{"start":12.362086167800456,"duration":4.119274376417233,"text":"T minus five minutes. Five minutes to the penumbral eclipse."},"c1_60":{"start":16.70136054421769,"duration":3.794421768707483,"text":"T minus one minute. One minute to the penumbral eclipse."},"c1_30":{"start":20.71578231292517,"duration":4.459546485260771,"text":"T minus thirty seconds. Thirty seconds to the penumbral eclipse."},"c1_10":{"start":25.39532879818594,"duration":4.377414965986395,"text":"T minus ten seconds. Ten seconds to the penumbral eclipse."},"c2_600":{"start":29.99274376417233,"duration":4.301315192743764,"text":"T minus ten minutes. Ten minutes to the partial lunar eclipse."},"c2_300":{"start":34.514058956916095,"duration":4.354875283446712,"text":"T minus five minutes. Five minutes to the partial lunar eclipse."},"c2_60":{"start":39.0889342403628,"duration":4.025034013605442,"text":"T minus one minute. One minute to the partial lunar eclipse."},"c2_30":{"start":43.333968253968244,"duration":4.6940589569161,"text":"T minus thirty seconds. Thirty seconds to the partial lunar eclipse."},"progress_25":{"start":48.248027210884345,"duration":3.521360544217687,"text":"Twenty-five percent of the Moon is covered by Earth’s umbra."},"progress_50":{"start":51.98938775510203,"duration":3.1241723356009072,"text":"Fifty percent of the Moon is covered by Earth’s umbra."},"progress_75":{"start":55.33356009070294,"duration":3.5595011337868483,"text":"Seventy-five percent of the Moon is covered by Earth’s umbra."},"progress_90":{"start":59.11306122448978,"duration":3.0919727891156463,"text":"Ninety percent of the Moon is covered by Earth’s umbra."},"partial_begin":{"start":62.425034013605426,"duration":2.2997732426303856,"text":"Penumbral lunar eclipse begins."},"total_begin":{"start":64.9448072562358,"duration":4.169750566893424,"text":"Partial lunar eclipse begins. The Moon is entering Earth’s umbra."},"peak":{"start":69.33455782312923,"duration":1.758140589569161,"text":"Maximum lunar eclipse."},"total_end":{"start":71.3126984126984,"duration":4.16281179138322,"text":"Partial lunar eclipse has ended. The Moon is leaving Earth’s umbra."},"partial_end":{"start":75.69551020408161,"duration":2.363718820861678,"text":"Penumbral lunar eclipse has ended."},"number_1":{"start":78.27922902494329,"duration":0.7272562358276644,"text":"One"},"number_2":{"start":79.22648526077096,"duration":0.6727437641723356,"text":"Two"},"number_3":{"start":80.1192290249433,"duration":0.6892063492063492,"text":"Three"},"number_4":{"start":81.02843537414964,"duration":0.7405895691609977,"text":"Four"},"number_5":{"start":81.98902494331064,"duration":0.8165532879818594,"text":"Five"},"number_6":{"start":83.0255782312925,"duration":0.7838548752834467,"text":"Six"},"number_7":{"start":84.02943310657595,"duration":0.8161451247165533,"text":"Seven"},"number_8":{"start":85.0655782312925,"duration":0.638639455782313,"text":"Eight"},"number_9":{"start":85.92421768707482,"duration":0.7891609977324263,"text":"Nine"},"number_10":{"start":86.93337868480724,"duration":0.7473015873015874,"text":"Ten"}};
+const LUNAR_VOICE_TEXT_TO_KEY=Object.fromEntries(Object.entries(LUNAR_VOICE_SPRITE).map(([key,item])=>[item.text,key]));
+let lunarVoiceBuffer=null,lunarVoiceBufferPromise=null;
 const labels=new Proxy({}, {get:(_,key)=>tr('labels')[key]});
 function fmtDate(d){return new Intl.DateTimeFormat(appLanguage==='en'?'en-GB':'es-ES',{timeZone:$('#tz').value,dateStyle:'medium',timeStyle:'medium',hour12:false}).format(d)}
 function fmtClock(d){return new Intl.DateTimeFormat(appLanguage==='en'?'en-GB':'es-ES',{timeZone:$('#tz').value,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d)}
+function fmtTargetDate(d){
+  if(!(d instanceof Date)||Number.isNaN(+d))return '—';
+  const locale=appLanguage==='en'?'en-GB':'es-ES';
+  return new Intl.DateTimeFormat(locale,{timeZone:$('#tz').value,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);
+}
 function dur(ms,days=true){if(!Number.isFinite(ms))return '—';let neg=ms<0;ms=Math.abs(ms);let s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;let h=Math.floor(s/3600);s%=3600;let m=Math.floor(s/60);s%=60;return(neg?'-':'')+(days&&d?d+' d ':'')+[h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
 function eventDate(x){return x?.time?.date instanceof Date?x.time.date:new Date(x?.time?.date||x?.date||x)}
 function sunHorizontalAt(date){
@@ -402,10 +668,14 @@ function sunHorizontalAt(date){
     return {altitude:Number.isFinite(h.altitude)?h.altitude:null,azimuth:Number.isFinite(h.azimuth)?h.azimuth:null};
   }catch(_){return {altitude:null,azimuth:null}}
 }
+function moonHorizontalAt(date){
+  if(!observer||!window.Astronomy||!(date instanceof Date)||Number.isNaN(+date))return {altitude:null,azimuth:null};
+  try{const eq=Astronomy.Equator(Astronomy.Body.Moon,date,observer,true,true);const h=Astronomy.Horizon(date,observer,eq.ra,eq.dec,'normal');return {altitude:Number.isFinite(h.altitude)?h.altitude:null,azimuth:Number.isFinite(h.azimuth)?h.azimuth:null};}catch(_){return {altitude:null,azimuth:null}}
+}
 function updateLiveSunAltitude(date,label=tr('currentSun')){
   const card=$('#liveAltitudeCard'),value=$('#liveAltitude'),note=$('#liveAltitudeNote');
   if(!card||!value||!note)return;
-  const horizontal=sunHorizontalAt(date);
+  const horizontal=selectedEclipseMode==='lunar2026'?moonHorizontalAt(date):sunHorizontalAt(date);
   value.textContent=Number.isFinite(horizontal.altitude)?horizontal.altitude.toFixed(2)+'°':'—';
   note.textContent=label;
   const peak=readEvent('peak');
@@ -415,7 +685,7 @@ function updateLiveSunAltitude(date,label=tr('currentSun')){
 function readEvent(key){
   const x=eclipse?.[key];if(!x)return null;
   const d=eventDate(x);if(Number.isNaN(+d))return null;
-  const horizontal=sunHorizontalAt(d);
+  const horizontal=selectedEclipseMode==='lunar2026'?moonHorizontalAt(d):sunHorizontalAt(d);
   return {
     key,
     date:d,
@@ -423,7 +693,7 @@ function readEvent(key){
     azimuth:Number.isFinite(x.azimuth)?x.azimuth:horizontal.azimuth
   };
 }
-function kindText(k){return({total:tr('total'),partial:tr('partial'),annular:tr('annular')})[String(k).toLowerCase()]||String(k||'—')}
+function kindText(k){if(selectedEclipseMode==='lunar2026')return appLanguage==='en'?'Partial lunar':'Lunar parcial';return({total:tr('total'),partial:tr('partial'),annular:tr('annular')})[String(k).toLowerCase()]||String(k||'—')}
 function localEclipseKind(){return String(eclipse?.kind||'').toLowerCase()}
 function hasTotality(){return localEclipseKind()==='total'&&!!eventByKey('total_begin')&&!!eventByKey('total_end')}
 function hasAnnularity(){return localEclipseKind()==='annular'&&!!eventByKey('total_begin')&&!!eventByKey('total_end')}
@@ -438,13 +708,13 @@ function localizeMessage(text){
     'C2 simulation started in real time.':'C2 simulation started in real time.',
     'Local maximum simulation started in real time. This location has no totality.':'Local maximum simulation started in real time. This location has no totality.',
     'Today’s simulated eclipse has already passed C4. Change the system time or use the C2 simulation.':'Today’s simulated eclipse has already passed C4. Change the system time or use the C2 simulation.',
-    'Full simulation running in real time from the current clock until C4.':'Full simulation running in real time from the current clock until C4.',
+    'Full simulation running in real time through the eclipse and a short visual tail after the final contact.':'Full simulation running in real time from the current clock until C4.',
     'English voice alerts enabled. A female voice is preferred when available on this device.':'English voice alerts enabled. A female voice is preferred when available on this device.',
     'Voice alerts disabled.':'Voice alerts disabled.',
     'Geolocalización no disponible en este dispositivo.':'Geolocation is not available on this device.',
     'Solicitando la ubicación del dispositivo… Mantén abierta esta pantalla y acepta el permiso de localización.':'Requesting the device location… Keep this screen open and accept the location permission.',
     'Buscando una ubicación aproximada…':'Searching for an approximate location…',
-    'Permiso de ubicación denegado. Actívalo en Ajustes > Privacidad y seguridad > Localización para Safari o Eclipse 26.':'Location permission denied. Enable it in Settings > Privacy & Security > Location Services for Safari or Eclipse Tracker 26.',
+    'Permiso de ubicación denegado. Actívalo en Ajustes > Privacidad y seguridad > Localización para Safari o Eclipse Tracker 27.':'Location permission denied. Enable it in Settings > Privacy & Security > Location Services for Safari or Eclipse Tracker 27.',
     'No se ha podido determinar la ubicación. Comprueba que la localización esté activada.':'The location could not be determined. Check that Location Services are enabled.',
     'La ubicación ha tardado demasiado. Prueba al aire libre o con Wi‑Fi y GPS activos.':'Location took too long. Try outdoors or with Wi‑Fi and GPS enabled.',
     'Safari ha bloqueado el audio. Pulsa de nuevo “Probar señal y voz” y comprueba que el sitio tiene permitido reproducir sonido.':'Safari blocked the audio. Press “Test signal and voice” again and check that the site is allowed to play sound.',
@@ -453,7 +723,7 @@ function localizeMessage(text){
     'Latitud no válida.':'Invalid latitude.','Longitud no válida.':'Invalid longitude.',
     'No se ha podido cargar el motor astronómico. Comprueba la conexión a internet.':'The astronomy engine could not be loaded. Check your internet connection.',
     'No se encontró el eclipse para este punto.':'No eclipse was found for this location.',
-    'El eclipse calculado no corresponde al 12 de agosto de 2026.':'The calculated eclipse does not correspond to 12 August 2026.'
+    'El eclipse calculado no corresponde al 2 de agosto de 2027.':'The calculated eclipse does not correspond to 2 August 2027.'
   };
   if(exact[text])return exact[text];
   if(text.startsWith('Ubicación obtenida'))return text.replace('Ubicación obtenida','Location obtained').replace(' con una precisión aproximada de ',' with an approximate accuracy of ').replace('. Calculando el eclipse…','. Calculating the eclipse…');
@@ -478,15 +748,28 @@ function calculate(){
     if(!window.Astronomy)throw new Error('No se ha podido cargar el motor astronómico. Comprueba la conexión a internet.');
     const {lat,lon}=parseCoordinates($('#coordinates').value),elev=+$('#elev').value||0;
     currentLat=lat;currentLon=lon;observer=new Astronomy.Observer(lat,lon,elev);setCoordinateInput(lat,lon);
-    eclipse=Astronomy.SearchLocalSolarEclipse(new Date('2026-08-01T00:00:00Z'),observer);
+    if(selectedEclipseMode==='lunar2026'){
+      lunarRawEclipse=Astronomy.SearchLunarEclipse(new Date('2026-08-20T00:00:00Z'));
+      if(!lunarRawEclipse)throw new Error('No se encontró el eclipse lunar.');
+      const peak=eventDate(lunarRawEclipse.peak);
+      if(Math.abs(peak-new Date('2026-08-28T04:14:04Z'))>3*864e5)throw new Error('El eclipse calculado no corresponde al 28 de agosto de 2026.');
+      const pen=Number(lunarRawEclipse.sd_penum),par=Number(lunarRawEclipse.sd_partial);
+      if(!Number.isFinite(pen)||!Number.isFinite(par))throw new Error('No se pudieron calcular las fases del eclipse lunar.');
+      const evt=(date)=>({time:{date}});
+      eclipse={kind:'partial',obscuration:Number(lunarRawEclipse.obscuration),partial_begin:evt(new Date(peak-pen*60000)),total_begin:evt(new Date(peak-par*60000)),peak:evt(peak),total_end:evt(new Date(peak+par*60000)),partial_end:evt(new Date(peak+pen*60000))};
+      events=['partial_begin','total_begin','peak','total_end','partial_end'].map(readEvent).filter(Boolean);
+      render(lat,lon);setTimeout(()=>{initPreviewTimelineV35();showPreviewTimelineV35();},0);setStatus(appLanguage==='en'?'Lunar eclipse calculated for this location. Visibility depends on the Moon being above the horizon.':'Eclipse lunar calculado para esta ubicación. La visibilidad depende de que la Luna esté sobre el horizonte.','ok');return;
+    }
+    eclipse=Astronomy.SearchLocalSolarEclipse(new Date('2027-07-20T00:00:00Z'),observer);
     if(!eclipse)throw new Error('No se encontró el eclipse para este punto.');
     events=['partial_begin','total_begin','peak','total_end','partial_end'].map(readEvent).filter(Boolean);
-    if(!events.some(e=>e.key==='peak')||Math.abs(events.find(e=>e.key==='peak').date-new Date('2026-08-12T18:00:00Z'))>3*864e5)throw new Error('El eclipse calculado no corresponde al 12 de agosto de 2026.');
-    render(lat,lon);setStatus('Cálculo completado. La trayectoria lunar se adapta a estas coordenadas.','ok');
+    if(!events.some(e=>e.key==='peak')||Math.abs(events.find(e=>e.key==='peak').date-new Date('2027-08-02T10:07:49Z'))>3*864e5)throw new Error('El eclipse calculado no corresponde al 2 de agosto de 2027.');
+    render(lat,lon);setTimeout(()=>{initPreviewTimelineV35();showPreviewTimelineV35();},0);setStatus('Cálculo completado. La trayectoria lunar se adapta a estas coordenadas.','ok');
   }catch(err){setStatus(err.message,'error')}
 }
 function setTotalityDurationStatic(){
   const value=$('#totalDuration');
+  if(selectedEclipseMode==='lunar2026'){const u1=readEvent('total_begin'),u4=readEvent('total_end');if(value){value.classList.remove('totality-remaining');value.textContent=u1&&u4?dur(u4.date-u1.date,false):'—'}return;}
   if(!value)return;
   const c2=readEvent('total_begin'),c3=readEvent('total_end');
   value.classList.remove('totality-remaining');
@@ -494,6 +777,7 @@ function setTotalityDurationStatic(){
 }
 function updateTotalityRemainingDate(now){
   const value=$('#totalDuration');
+  if(selectedEclipseMode==='lunar2026'){const u1=readEvent('total_begin'),u4=readEvent('total_end');if(!value||!u1||!u4)return;if(now>=u1.date&&now<u4.date){value.classList.add('totality-remaining');value.textContent=dur(Math.max(0,u4.date-now),false)}else{value.classList.remove('totality-remaining');value.textContent=dur(u4.date-u1.date,false)}return;}
   if(!value)return;
   const c2=readEvent('total_begin'),c3=readEvent('total_end');
   if(!hasTotality()||!c2||!c3){value.classList.remove('totality-remaining');value.textContent=tr('noTotality');return}
@@ -504,6 +788,7 @@ function updateTotalityRemainingDate(now){
 }
 function updateTotalityRemainingVirtual(v,schedule){
   const value=$('#totalDuration');
+  if(selectedEclipseMode==='lunar2026'){const u1=schedule?.total_begin,u4=schedule?.total_end;if(!value||!Number.isFinite(u1)||!Number.isFinite(u4))return;if(v>=u1&&v<u4){value.classList.add('totality-remaining');value.textContent=dur(Math.max(0,(u4-v)*1000),false)}else{value.classList.remove('totality-remaining');value.textContent=dur((u4-u1)*1000,false)}return;}
   if(!value)return;
   const c2=schedule?.total_begin,c3=schedule?.total_end;
   if(!hasTotality()||!Number.isFinite(c2)||!Number.isFinite(c3)){value.classList.remove('totality-remaining');value.textContent=tr('noTotality');return}
@@ -512,7 +797,25 @@ function updateTotalityRemainingVirtual(v,schedule){
     value.textContent=dur(Math.max(0,(c3-v)*1000),false);
   }else setTotalityDurationStatic();
 }
-function render(lat,lon){obscurationMilestoneCache={key:'',values:{}};$('#locationTitle').textContent=`${lat.toFixed(5)}, ${lon.toFixed(5)}`;$('#kind').textContent=kindText(eclipse.kind);let obsc=eclipse.obscuration;$('#obscuration').textContent=Number.isFinite(obsc)?(obsc*100).toFixed(3)+' %':'—';const c2=readEvent('total_begin'),c3=readEvent('total_end'),c1=readEvent('partial_begin'),c4=readEvent('partial_end'),pk=readEvent('peak');setTotalityDurationStatic();$('#fullDuration').textContent=c1&&c4?dur(c4.date-c1.date,false):'—';$('#altitude').textContent=Number.isFinite(pk?.altitude)?pk.altitude.toFixed(2)+'°':'—';$('#azimuth').textContent=Number.isFinite(pk?.azimuth)?pk.azimuth.toFixed(2)+'°':'—';const shortBtn=$('#simulateC2');if(shortBtn)shortBtn.textContent=hasTotality()?tr('simC2'):hasAnnularity()?tr('simAnnular'):tr('simMaximum');updateLiveSunAltitude(new Date());renderTimeline();renderTable();updateCountdown();resetSimulation()}
+function render(lat,lon){
+  obscurationMilestoneCache={key:'',values:{}};$('#locationTitle').textContent=`${lat.toFixed(5)}, ${lon.toFixed(5)}`;$('#kind').textContent=kindText(eclipse.kind);let obsc=eclipse.obscuration;$('#obscuration').textContent=Number.isFinite(obsc)?(obsc*100).toFixed(3)+' %':'—';
+  const c2=readEvent('total_begin'),c3=readEvent('total_end'),c1=readEvent('partial_begin'),c4=readEvent('partial_end'),pk=readEvent('peak');
+  if(selectedEclipseMode==='lunar2026'){
+    $('#metricObscLabel').textContent=appLanguage==='en'?'Maximum umbral coverage':'Cobertura umbral máxima';
+    $('#metricDurationLabel').textContent=appLanguage==='en'?'Partial umbral duration':'Duración parcial umbral';
+    $('#metricPeakAltLabel').textContent=appLanguage==='en'?'Moon altitude at maximum':'Altura Luna al máximo';
+    $('#metricCurrentAltLabel').textContent=appLanguage==='en'?'Current Moon altitude':'Altitud actual Luna';
+    $('#metricPeakAzLabel').textContent=appLanguage==='en'?'Moon azimuth at maximum':'Azimut Luna al máximo';
+    $('#metricFullDurationLabel').textContent=appLanguage==='en'?'Full penumbral duration':'Duración penumbral completa';
+    $('#totalDuration').classList.remove('totality-remaining');$('#totalDuration').textContent=c2&&c3?dur(c3.date-c2.date,false):'—';
+    $('#fullDuration').textContent=c1&&c4?dur(c4.date-c1.date,false):'—';
+    const shortBtn=$('#simulateC2');if(shortBtn)shortBtn.textContent=appLanguage==='en'?'Simulate U1':'Simular U1';
+    updateLiveSunAltitude(new Date(),appLanguage==='en'?'Current Moon altitude':'Altura real de la Luna ahora');
+  }else{
+    $('#metricObscLabel').textContent=appLanguage==='en'?'Maximum obscuration':'Obscuración máxima';$('#metricDurationLabel').textContent=appLanguage==='en'?'Totality duration':'Duración totalidad';$('#metricPeakAltLabel').textContent=appLanguage==='en'?'Altitude at maximum':'Altura al máximo';$('#metricCurrentAltLabel').textContent=appLanguage==='en'?'Current altitude':'Altitud actual';$('#metricPeakAzLabel').textContent=appLanguage==='en'?'Azimuth at maximum':'Azimut al máximo';$('#metricFullDurationLabel').textContent=appLanguage==='en'?'Full duration':'Duración completa';setTotalityDurationStatic();$('#fullDuration').textContent=c1&&c4?dur(c4.date-c1.date,false):'—';const shortBtn=$('#simulateC2');if(shortBtn)shortBtn.textContent=hasTotality()?tr('simC2'):hasAnnularity()?tr('simAnnular'):tr('simMaximum');updateLiveSunAltitude(new Date());
+  }
+  $('#altitude').textContent=Number.isFinite(pk?.altitude)?pk.altitude.toFixed(2)+'°':'—';$('#azimuth').textContent=Number.isFinite(pk?.azimuth)?pk.azimuth.toFixed(2)+'°':'—';renderTimeline();renderTable();updateCountdown();resetSimulation();showPreviewTimeline();
+}
 function renderTimeline(){const box=$('#timeline');box.innerHTML='';events.forEach(e=>{const [code,name]=labels[e.key];const div=document.createElement('article');div.className='phase';div.dataset.key=e.key;div.innerHTML=`<div class="code">${code}</div><h3>${name}</h3><time>${fmtClock(e.date)}</time><div class="count" data-count>—</div>`;box.appendChild(div)})}
 function renderTable(){const body=$('#detailBody');body.innerHTML='';events.forEach(e=>{const [code,name]=labels[e.key],tr=document.createElement('tr');tr.innerHTML=`<td><b>${code}</b> · ${name}</td><td>${fmtDate(e.date)}</td><td>${Number.isFinite(e.altitude)?e.altitude.toFixed(2)+'°':'—'}</td><td>${Number.isFinite(e.azimuth)?e.azimuth.toFixed(2)+'°':'—'}</td><td data-table-count="${e.key}">—</td>`;body.appendChild(tr)})}
 function virtualSecondsForDate(date,schedule){
@@ -526,7 +829,7 @@ function updateLiveVisual(date=new Date()){
   if(liveLastAlertTime){fireCrossedLiveAlerts(liveLastAlertTime,date)}liveLastAlertTime=new Date(date);
   const v=virtualSecondsForDate(date,schedule);
   const geometry=setVisualAtVirtualTime(v,schedule);
-  updateLiveSunAltitude(date,'Altura real del Sol ahora');
+  updateLiveSunAltitude(date,selectedEclipseMode==='lunar2026'?(appLanguage==='en'?'Current Moon altitude':'Altura real de la Luna ahora'):'Altura real del Sol ahora');
   $('#simTime').textContent=fmtClock(date);
   $('#simPercent').textContent=((geometry?.obscuration||0)*100).toFixed(1)+tr('eclipsePercent');
 }
@@ -542,6 +845,9 @@ function stopLiveMode(quiet=false){
   if(!quiet){setStatus('Modo de seguimiento real detenido.','info');resetSimulation()}
 }
 function startLiveMode(){
+  resetPreviewStateV36();
+  resetQuickPreviewForRun();
+  hidePreviewTimeline();
   if(liveMode){stopLiveMode();return}
   if(!eclipse||!events.length){setStatus('Calcula primero el eclipse para activar el seguimiento real.','error');return}
   if(simRAF)cancelAnimationFrame(simRAF);simRAF=null;simPaused=false;
@@ -568,7 +874,7 @@ function updateCountdown(){
   updateTopClock(now);
   if($('#stage')?.classList.contains('simulation-active')){
     const schedule=todaySchedule();
-    if(schedule){updateSimulationTimeline(simLastVirtual,schedule);updateTotalityRemainingVirtual(simLastVirtual,schedule);updateLiveSunAltitude(actualDateForVirtual(simLastVirtual,schedule),'Altura del Sol en la simulación');}
+    if(schedule){updateSimulationTimeline(simLastVirtual,schedule);updateTotalityRemainingVirtual(simLastVirtual,schedule);updateLiveSunAltitude(actualDateForVirtual(simLastVirtual,schedule),selectedEclipseMode==='lunar2026'?(appLanguage==='en'?'Moon altitude in simulation':'Altura de la Luna en la simulación'):'Altura del Sol en la simulación');}
     return;
   }
   updateLiveSunAltitude(now);
@@ -589,12 +895,12 @@ function updateCountdown(){
   });
   if(next){
     $('#nextName').textContent=`${tr('countdownTo')} ${labels[next.key][0]} · ${labels[next.key][1]}`;
-    $('#countdown').textContent=formatT(next.date-now);
+    $('#countdown').textContent=formatT(next.date-now);$('#countdownTarget').textContent=fmtTargetDate(next.date);
     document.querySelector(`.phase[data-key="${next.key}"]`)?.classList.add('active');
   }else{
     const last=events.at(-1);
     $('#nextName').textContent=tr('sinceC4');
-    $('#countdown').textContent=last?formatT(last.date-now):'T + 00:00:00';
+    $('#countdown').textContent=last?formatT(last.date-now):'T + 00:00:00';$('#countdownTarget').textContent=last?fmtTargetDate(last.date):'—';
   }
   const first=events[0].date,last=events.at(-1).date;
   $('#progressBar').style.width=Math.max(0,Math.min(100,(now-first)/(last-first)*100))+'%';
@@ -648,7 +954,7 @@ function primeAllAudioFromGesture(){
     try{const resumed=ctx.resume();if(resumed?.catch)resumed.catch(()=>{})}catch(_){}
     startAudioKeepAlive(ctx);
   }
-  loadVoiceBuffer();primeSpeechFromGesture();
+  loadVoiceBuffer();if(selectedEclipseMode==='lunar2026')loadLunarVoiceBuffer();primeSpeechFromGesture();
   try{if('audioSession' in navigator)navigator.audioSession.type='playback'}catch(_){}
 }
 async function primeAudioAndSpeech(){
@@ -680,6 +986,11 @@ async function playMediaSegment(start,duration){
     });
   }catch(_){return false}
 }
+function loadLunarVoiceBuffer(){
+  if(lunarVoiceBuffer)return Promise.resolve(lunarVoiceBuffer);if(lunarVoiceBufferPromise)return lunarVoiceBufferPromise;const ctx=ensureAudio();if(!ctx)return Promise.resolve(null);lunarVoiceBufferPromise=fetch('./lunar-audio-sprite.wav',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('audio '+r.status);return r.arrayBuffer()}).then(data=>new Promise((resolve,reject)=>{const copy=data.slice(0),result=ctx.decodeAudioData(copy,resolve,reject);if(result&&typeof result.then==='function')result.then(resolve,reject)})).then(buffer=>(lunarVoiceBuffer=buffer)).catch(()=>null).finally(()=>{lunarVoiceBufferPromise=null});return lunarVoiceBufferPromise;
+}
+async function playLunarVoiceKey(key){const item=LUNAR_VOICE_SPRITE[key];if(!item||!soundEnabled)return false;const ctx=ensureAudio();if(!ctx||ctx.state!=='running'&&!await unlockAudio())return false;const buffer=lunarVoiceBuffer||await loadLunarVoiceBuffer();if(!buffer)return false;const token=++audioToken;try{if(activeVoiceSource){try{activeVoiceSource.stop()}catch(_){}activeVoiceSource=null}const source=ctx.createBufferSource(),gain=ctx.createGain();source.buffer=buffer;gain.gain.value=1;source.connect(gain);gain.connect(ctx.destination);activeVoiceSource=source;const safeStart=Math.max(0,Math.min(item.start,buffer.duration-.01)),safeDuration=Math.max(.02,Math.min(item.duration+.03,buffer.duration-safeStart));return await new Promise(resolve=>{let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);if(activeVoiceSource===source)activeVoiceSource=null;resolve(ok)};source.onended=()=>finish(token===audioToken);source.start(0,safeStart,safeDuration);const timer=setTimeout(()=>{try{source.stop()}catch(_){}finish(token===audioToken)},(safeDuration+.3)*1000)})}catch(_){return false}}
+
 function refreshPreferredVoice(){preferredVoice=pickVoice();return preferredVoice}
 function primeSpeechFromGesture(){
   if(!('speechSynthesis' in window))return false;
@@ -719,8 +1030,8 @@ function speakPromise(text,{rate=.96,countdown=false}={}){
   return new Promise(async resolve=>{
     if(!soundEnabled||!text){resolve();return}
     const normalized=countdown?String(text).replace(/^./,c=>c.toUpperCase()):text;
-    const spriteKey=VOICE_TEXT_TO_KEY[normalized];
-    if(spriteKey&&await playVoiceKey(spriteKey)){resolve();return}
+    const lunarMode=selectedEclipseMode==='lunar2026';const spriteKey=(lunarMode?LUNAR_VOICE_TEXT_TO_KEY:VOICE_TEXT_TO_KEY)[normalized];
+    if(spriteKey&&await (lunarMode?playLunarVoiceKey(spriteKey):playVoiceKey(spriteKey))){resolve();return}
     if(!('speechSynthesis' in window)){resolve();return}
     try{
       const synth=window.speechSynthesis;synth.resume?.();const u=new SpeechSynthesisUtterance(text);
@@ -796,6 +1107,9 @@ const voiceLines={
   total_end:'Third contact. Totality has ended.',
   partial_end:'Fourth contact. The eclipse has ended.'
 };
+const SOLAR_VOICE_LINES={...voiceLines};
+const LUNAR_VOICE_LINES={start:'Real-time eclipse simulation started.',c1_1800:'T minus thirty minutes. Thirty minutes to the penumbral eclipse.',c1_600:'T minus ten minutes. Ten minutes to the penumbral eclipse.',c1_300:'T minus five minutes. Five minutes to the penumbral eclipse.',c1_60:'T minus one minute. One minute to the penumbral eclipse.',c1_30:'T minus thirty seconds. Thirty seconds to the penumbral eclipse.',c1_10:'T minus ten seconds. Ten seconds to the penumbral eclipse.',c2_600:'T minus ten minutes. Ten minutes to the partial lunar eclipse.',c2_300:'T minus five minutes. Five minutes to the partial lunar eclipse.',c2_60:'T minus one minute. One minute to the partial lunar eclipse.',c2_30:'T minus thirty seconds. Thirty seconds to the partial lunar eclipse.',progress_25:'Twenty-five percent of the Moon is covered by Earth’s umbra.',progress_50:'Fifty percent of the Moon is covered by Earth’s umbra.',progress_75:'Seventy-five percent of the Moon is covered by Earth’s umbra.',progress_90:'Ninety percent of the Moon is covered by Earth’s umbra.',partial_begin:'Penumbral lunar eclipse begins.',total_begin:'Partial lunar eclipse begins. The Moon is entering Earth’s umbra.',peak:'Maximum lunar eclipse.',total_end:'Partial lunar eclipse has ended. The Moon is leaving Earth’s umbra.',partial_end:'Penumbral lunar eclipse has ended.'};
+function applyVoiceLinesForMode(){Object.assign(voiceLines,selectedEclipseMode==='lunar2026'?LUNAR_VOICE_LINES:SOLAR_VOICE_LINES)}
 function alertSettings(){
   const out={};document.querySelectorAll('[data-alert]').forEach(el=>out[el.dataset.alert]=!!el.checked);return out;
 }
@@ -863,8 +1177,9 @@ function buildAlertMomentsSeconds(schedule){
     if(Number.isFinite(milestone?.falling))addNormal(milestone.falling,`progress_${pct}_falling`,voiceLines[`progress_${pct}`]);
   }
   const c2=schedule.total_begin;
-  const c2HasCountdown=hasTotality()&&Number.isFinite(c2)&&cfg.c2_countdown;
-  if(hasTotality()&&Number.isFinite(c2)){
+  const secondContactActive=(selectedEclipseMode==='lunar2026'||hasTotality());
+  const c2HasCountdown=secondContactActive&&Number.isFinite(c2)&&cfg.c2_countdown;
+  if(secondContactActive&&Number.isFinite(c2)){
     for(const seconds of [600,300,60,30]){
       if(cfg[`c2_${seconds}`])addNormal(c2-seconds,`c2_${seconds}`,voiceLines[`c2_${seconds}`]);
     }
@@ -874,7 +1189,7 @@ function buildAlertMomentsSeconds(schedule){
   if(peakHasCountdown)addSequence(schedule.peak,'peak_countdown',cfg.peak?voiceLines.peak:'');
   for(const key of ['partial_begin','total_begin','peak','total_end','partial_end']){
     if(!cfg[key]||!Number.isFinite(schedule[key]))continue;
-    if((key==='total_begin'||key==='total_end')&&!hasTotality())continue;
+    if((key==='total_begin'||key==='total_end')&&selectedEclipseMode!=='lunar2026'&&!hasTotality())continue;
     if(key==='partial_begin'&&c1HasCountdown)continue;
     if(key==='total_begin'&&c2HasCountdown)continue;
     if(key==='peak'&&peakHasCountdown)continue;
@@ -916,11 +1231,9 @@ function wallParts(date){
   return {h:get('hour')%24,m:get('minute'),s:get('second')};
 }
 function wallSeconds(date){const t=wallParts(date);return t.h*3600+t.m*60+t.s}
+function localDateStamp(date){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:$('#tz').value,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);const get=t=>+(parts.find(x=>x.type===t)?.value||0);return Date.UTC(get('year'),get('month')-1,get('day'))/86400000}
 function todaySchedule(){
-  if(!events.length)return null;
-  const map={};events.forEach(e=>map[e.key]=wallSeconds(e.date));
-  if(!Number.isFinite(map.partial_begin)||!Number.isFinite(map.partial_end))return null;
-  return map;
+  if(!events.length)return null;const map={},baseDay=localDateStamp(events[0].date);events.forEach(e=>map[e.key]=wallSeconds(e.date)+(localDateStamp(e.date)-baseDay)*86400);if(!Number.isFinite(map.partial_begin)||!Number.isFinite(map.partial_end))return null;return map;
 }
 function actualDateForVirtual(v,schedule){
   const anchor=events.find(e=>e.key==='partial_begin')||events[0];
@@ -969,7 +1282,95 @@ function skyGeometry(date){
     return {dx,dy,separation,sunRadius,moonRadius,obscuration,total,annular,sun,moon};
   }catch(_){return null}
 }
-function geometryAtVirtual(v,schedule){return skyGeometry(actualDateForVirtual(v,schedule))}
+const EARTH_RADIUS_KM=6378.137;
+function lunarShadowGeometry(date){
+  if(!observer||!window.Astronomy)return null;
+  try{
+    const norm=v=>Math.hypot(v.x,v.y,v.z);
+    const dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z;
+    const sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y,z:a.z-b.z,t:a.t||b.t});
+    const scale=(v,k)=>({x:v.x*k,y:v.y*k,z:v.z*k,t:v.t});
+    const unit=v=>{const n=norm(v);return {x:v.x/n,y:v.y/n,z:v.z/n,t:v.t}};
+    const cross=(a,b)=>({x:a.y*b.z-a.z*b.y,y:a.z*b.x-a.x*b.z,z:a.x*b.y-a.y*b.x});
+    const enu=(hor)=>{
+      const az=hor.azimuth*Math.PI/180, alt=hor.altitude*Math.PI/180, ca=Math.cos(alt);
+      return {x:ca*Math.sin(az),y:ca*Math.cos(az),z:Math.sin(alt)}; // East, North, Up
+    };
+    const radec=v=>{
+      const r=Math.hypot(v.x,v.y);
+      let ra=Math.atan2(v.y,v.x)*12/Math.PI;
+      if(ra<0)ra+=24;
+      return {ra,dec:Math.atan2(v.z,r)*180/Math.PI};
+    };
+
+    const moonGeo=Astronomy.GeoVector(Astronomy.Body.Moon,date,true);
+    const sunGeo=Astronomy.GeoVector(Astronomy.Body.Sun,date,true);
+    const sunDist=norm(sunGeo);
+    const sunUnit=unit(sunGeo);
+
+    // Exact point on the anti-solar shadow axis nearest the Moon:
+    // project the Moon's geocentric vector onto the anti-solar axis.
+    const axisDistance=Math.max(1e-9,-dot(moonGeo,sunUnit));
+    const shadowGeo=scale(sunUnit,-axisDistance);
+
+    // Observer topocentric vectors in the same EQJ frame.
+    const obsGeo=Astronomy.ObserverVector(date,observer,false);
+    const moonTopo=sub(moonGeo,obsGeo);
+    const shadowTopo=sub(shadowGeo,obsGeo);
+
+    // Convert to equator-of-date, then to horizontal coordinates.
+    const rot=Astronomy.Rotation_EQJ_EQD(date);
+    const moonEqd=Astronomy.RotateVector(rot,moonTopo);
+    const shadowEqd=Astronomy.RotateVector(rot,shadowTopo);
+    const mr=radec(moonEqd), sr=radec(shadowEqd);
+
+    // Use no refraction for the geometry itself: refraction should not warp the eclipse path.
+    const moonH=Astronomy.Horizon(date,observer,mr.ra,mr.dec,'normal');
+    const shadowH=Astronomy.Horizon(date,observer,sr.ra,sr.dec,'normal');
+
+    // Exact local tangent-plane projection with the zenith as screen-up.
+    // This is more accurate than delta-azimuth*cos(altitude), especially as the Moon moves.
+    const M=unit(enu(moonH));
+    const S=unit(enu(shadowH));
+    const zenith={x:0,y:0,z:1};
+
+    let up=sub(zenith,scale(M,dot(zenith,M)));
+    up=unit(up);
+    const right=unit(cross(M,up));  // observer's visual right when looking at the Moon
+
+    const denom=Math.max(1e-9,dot(S,M));
+    const tx=dot(S,right)/denom;
+    const ty=dot(S,up)/denom;
+
+    // Gnomonic tangent-plane coordinates converted to degrees.
+    const dx=Math.atan(tx)*180/Math.PI;  // +right
+    const dy=Math.atan(ty)*180/Math.PI;  // +up
+
+    const md=norm(moonTopo), sd=norm(shadowTopo);
+    const cossep=Math.max(-1,Math.min(1,dot(moonTopo,shadowTopo)/(md*sd)));
+    const separation=Math.acos(cossep)*180/Math.PI;
+
+    const axisKm=axisDistance*AU_KM;
+    const sunKm=sunDist*AU_KM;
+    const moonTopoKm=md*AU_KM;
+    const shadowTopoKm=sd*AU_KM;
+
+    const moonRadius=Math.atan(MOON_RADIUS_KM/moonTopoKm)*180/Math.PI;
+    const umbraKm=Math.max(1,EARTH_RADIUS_KM-axisKm*(SUN_RADIUS_KM-EARTH_RADIUS_KM)/sunKm);
+    const penumbraKm=EARTH_RADIUS_KM+axisKm*(SUN_RADIUS_KM+EARTH_RADIUS_KM)/sunKm;
+    const umbraRadius=Math.atan(umbraKm/shadowTopoKm)*180/Math.PI;
+    const penumbraRadius=Math.atan(penumbraKm/shadowTopoKm)*180/Math.PI;
+
+    const obscuration=circleOverlapFraction(moonRadius,umbraRadius,separation);
+    const penumbral=circleOverlapFraction(moonRadius,penumbraRadius,separation);
+
+    return {dx,dy,separation,moonRadius,umbraRadius,penumbraRadius,obscuration,penumbral,moon:moonH,shadow:shadowH};
+  }catch(err){
+    console.error('Lunar shadow geometry error',err);
+    return null;
+  }
+}
+function geometryAtVirtual(v,schedule){const date=actualDateForVirtual(v,schedule);return selectedEclipseMode==='lunar2026'?calibratedLunarGeometryV312(v,schedule):skyGeometry(date)}
 function positionMoonAtVirtual(v,schedule,geometry=null){
   const moon=$('#moon'),sun=$('.sun-disc');
   const g=geometry||geometryAtVirtual(v,schedule);
@@ -986,7 +1387,18 @@ function positionMoonAtVirtual(v,schedule,geometry=null){
   moon.style.transform=`translate(-50%,-50%) translate(${dx.toFixed(3)}px,${dy.toFixed(3)}px)`;
   return {...g,dxPx:dx,dyPx:dy,moonDiameterPx,sunDiameterPx};
 }
+function setLunarVisualAtVirtualTimeV30(v,schedule){
+  const st=$('#stage'),g=geometryAtVirtual(v,schedule),moon=$('#lunarMoon'),umbra=$('#lunarUmbra'),penumbra=$('#lunarPenumbra'),vis=$('#lunarVisibility');if(!st||!g||!moon)return g;
+  st.classList.remove('totality','near-totality','diamond','baily','c3','annularity');
+  const moonRadiusPx=48,pxPerDegree=moonRadiusPx/Math.max(.001,g.moonRadius),dx=-g.dx*pxPerDegree,dy=-g.dy*pxPerDegree;
+  moon.style.width=moon.style.height=(moonRadiusPx*2)+'px';moon.style.transform=`translate(-50%,-50%) translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`;
+  const ur=Math.min(420,Math.max(80,g.umbraRadius*pxPerDegree*2)),pr=Math.min(760,Math.max(180,g.penumbraRadius*pxPerDegree*2));umbra.style.width=umbra.style.height=ur+'px';penumbra.style.width=penumbra.style.height=pr+'px';
+  const red=Math.max(0,Math.min(.88,g.obscuration*.9)),bright=Math.max(.28,1-g.penumbral*.18-g.obscuration*.45);moon.style.setProperty('--lunar-red',red.toFixed(3));moon.style.setProperty('--lunar-brightness',bright.toFixed(3));moon.style.setProperty('--lunar-saturation',(1+red*.6).toFixed(3));
+  const visible=g.moon.altitude>-.5;vis.classList.toggle('show',!visible);vis.textContent=appLanguage==='en'?'Moon below the horizon at this time':'Luna bajo el horizonte en este momento';
+  const p1=schedule.partial_begin,u1=schedule.total_begin,pk=schedule.peak,u4=schedule.total_end,p4=schedule.partial_end;let label='';if(v<p1)label=appLanguage==='en'?'Countdown to P1':'Cuenta atrás para P1';else if(v<u1)label=appLanguage==='en'?'Penumbral phase':'Fase penumbral';else if(v<pk)label=appLanguage==='en'?'Partial lunar eclipse · increasing':'Eclipse lunar parcial · creciente';else if(Math.abs(v-pk)<2)label=appLanguage==='en'?`Maximum lunar eclipse · ${(g.obscuration*100).toFixed(1)}%`:`Máximo eclipse lunar · ${(g.obscuration*100).toFixed(1)}%`;else if(v<u4)label=appLanguage==='en'?'Partial lunar eclipse · decreasing':'Eclipse lunar parcial · decreciente';else if(v<p4)label=appLanguage==='en'?'Penumbral phase · ending':'Fase penumbral · final';else label=appLanguage==='en'?'P4 · eclipse ended':'P4 · eclipse finalizado';$('#stageLabel').textContent=label;st.dataset.geometry=`Moon-shadow separation ${g.separation.toFixed(4)}°`;return g;
+}
 function setVisualAtVirtualTime(v,schedule){
+  if(selectedEclipseMode==='lunar2026')return setLunarVisualAtVirtualTime(v,schedule);
   const st=$('#stage');
   const c1=schedule.partial_begin,c4=schedule.partial_end,pk=schedule.peak;
   const c2=schedule.total_begin,c3=schedule.total_end;
@@ -1051,6 +1463,21 @@ function updateSimulationTimeline(v,schedule){
       el.classList.add('done');
     }
   }
+  const future=ordered.find(([key])=>Number.isFinite(schedule[key])&&v<schedule[key]);
+  if(future){
+    const [key]=future,target=schedule[key];
+    $('#nextName').textContent=`${tr('countdownTo')} ${labels[key][0]} · ${labels[key][1]}`;
+    $('#countdown').textContent='T − '+dur((target-v)*1000);
+    $('#countdownTarget').textContent=fmtTargetDate(actualDateForVirtual(target,schedule));
+  }else{
+    const lastKey=[...ordered].reverse().find(([key])=>Number.isFinite(schedule[key]));
+    if(lastKey){
+      const [key]=lastKey,target=schedule[key];
+      $('#nextName').textContent=tr('sinceC4');
+      $('#countdown').textContent='T + '+dur((v-target)*1000);
+      $('#countdownTarget').textContent=fmtTargetDate(actualDateForVirtual(target,schedule));
+    }
+  }
   const first=schedule.partial_begin,last=schedule.partial_end;
   if(Number.isFinite(first)&&Number.isFinite(last))$('#progressBar').style.width=Math.max(0,Math.min(100,(v-first)/(last-first)*100))+'%';
 }
@@ -1065,6 +1492,9 @@ function fireCrossedCues(from,to){
   for(const [at,key,text,mode] of simCues){if(at>from&&at<=to)dispatchAlert(text,mode)}
 }
 function startSimulation(mode){
+  resetPreviewStateV36();
+  resetQuickPreviewForRun();
+  hidePreviewTimeline();
   try{
     if(liveMode)stopLiveMode(true);
     if(simRAF)cancelAnimationFrame(simRAF);
@@ -1079,13 +1509,13 @@ function startSimulation(mode){
     $('#stage').classList.remove('simulation-paused');
     const nowWall=wallSeconds(new Date());
     if(mode==='c2'){
-      const focus=hasTotality()?schedule.total_begin:schedule.peak;
+      const focus=selectedEclipseMode==='lunar2026'?schedule.total_begin:(hasTotality()?schedule.total_begin:schedule.peak);
       simClockStart=Math.max(schedule.partial_begin,focus-90);
       simClockEnd=Math.min(schedule.partial_end,focus+90);
-      setStatus(hasTotality()?'C2 simulation started in real time.':'Local maximum simulation started in real time. This location has no totality.','info');
+      setStatus(selectedEclipseMode==='lunar2026'?(appLanguage==='en'?'U1 simulation started in real time.':'Simulación U1 iniciada en tiempo real.'):(hasTotality()?'C2 simulation started in real time.':'Local maximum simulation started in real time. This location has no totality.'),'info');
     }else{
       simClockStart=nowWall;
-      simClockEnd=schedule.partial_end;
+      simClockEnd=schedule.partial_end+600;
       if(simClockStart>=simClockEnd){
         $('#stage').classList.remove('simulation-active','simulation-paused');
         setStatus('Today’s simulated eclipse has already passed C4. Change the system time or use the C2 simulation.','error');
@@ -1097,10 +1527,10 @@ function startSimulation(mode){
     simLastVirtual=simClockStart;
     simStart=performance.now();lastAnimationFrame=0;
     $('#pause').textContent=tr('pause');
-    announce(mode==='full'?voiceLines.start:(hasTotality()?'Real-time second contact simulation started.':'Real-time local maximum simulation started. This location has a partial eclipse.'));
+    announce(mode==='full'?voiceLines.start:(selectedEclipseMode==='lunar2026'?'Real-time partial lunar eclipse simulation started.':(hasTotality()?'Real-time second contact simulation started.':'Real-time local maximum simulation started. This location has a partial eclipse.')));
     setVisualAtVirtualTime(simClockStart,schedule);
     updateSimulationTimeline(simClockStart,schedule);
-    updateLiveSunAltitude(actualDateForVirtual(simClockStart,schedule),'Altura del Sol en la simulación');
+    updateLiveSunAltitude(actualDateForVirtual(simClockStart,schedule),selectedEclipseMode==='lunar2026'?(appLanguage==='en'?'Moon altitude in simulation':'Altura de la Luna en la simulación'):'Altura del Sol en la simulación');
     $('#simPercent').textContent=eclipsePercent(simClockStart,schedule).toFixed(1)+tr('eclipsePercent');
     animateSim(performance.now());
   }catch(err){$('#stage').classList.remove('simulation-active','simulation-paused');setStatus('The simulation could not start: '+err.message,'error')}
@@ -1120,9 +1550,10 @@ function animateSim(now){
   const hh=Math.floor(virtual/3600)%24,mm=Math.floor(virtual%3600/60),ss=Math.floor(virtual%60);
   $('#simTime').textContent=[hh,mm,ss].map(x=>String(x).padStart(2,'0')).join(':');
   if(virtual<simClockEnd)simRAF=requestAnimationFrame(animateSim);
-  else{simRAF=null;setVisualAtVirtualTime(simClockEnd,schedule);$('#stage').classList.remove('simulation-active','simulation-paused');releaseWakeLock()}
+  else{simRAF=null;setVisualAtVirtualTime(simClockEnd,schedule);$('#stage').classList.remove('simulation-active','simulation-paused');releaseWakeLock();showPreviewTimeline()}
 }
 function resetSimulation(){
+  $('#stage')?.classList.remove('preview-below-horizon');
   releaseWakeLock();
   if(liveMode){liveMode=false;if(liveRAF)cancelAnimationFrame(liveRAF);liveRAF=null;$('#stage')?.classList.remove('live-active');const rb=$('#readyLive');if(rb){rb.classList.remove('is-live');rb.textContent=tr('ready');rb.setAttribute('aria-pressed','false')}}
   cancelAnimationFrame(simRAF);simRAF=null;simPaused=false;$('#pause').textContent=tr('pause');$('#stage').classList.remove('simulation-active','simulation-paused');
@@ -1131,6 +1562,7 @@ function resetSimulation(){
   if(schedule){const v=Math.min(wallSeconds(new Date()),schedule.partial_end);setVisualAtVirtualTime(v,schedule)}
   else{const st=$('#stage');st.classList.remove('totality','diamond','baily','c3');$('#moon').style.left='50%';$('#moon').style.transform='translate(-50%,-50%) translate(260px,0)';$('.sun-disc').style.opacity='1';$('#stageLabel').textContent=tr('calculateStart');}
   $('#simTime').textContent='--:--:--';$('#simPercent').textContent='Eclipse 0.0%';setTotalityDurationStatic();updateLiveSunAltitude(new Date());clearSimulationTimeline();
+  if(eclipse&&events.length)setTimeout(showPreviewTimelineV35,0);
 }
 function togglePause(){
   if(!simRAF&&!simPaused)return;
@@ -1218,13 +1650,72 @@ async function locateUser(){
       setStatus(`Ubicación obtenida${Number.isFinite(accuracy)?` con una precisión aproximada de ${Math.round(accuracy)} m`:''}. Calculando el eclipse…`,'success');
       await calculate();
     }else{
-      const messages={1:'Permiso de ubicación denegado. Actívalo en Ajustes > Privacidad y seguridad > Localización para Safari o Eclipse 26.',2:'No se ha podido determinar la ubicación. Comprueba que la localización esté activada.',3:'La ubicación ha tardado demasiado. Prueba al aire libre o con Wi‑Fi y GPS activos.'};
+      const messages={1:'Permiso de ubicación denegado. Actívalo en Ajustes > Privacidad y seguridad > Localización para Safari o Eclipse Tracker 27.',2:'No se ha podido determinar la ubicación. Comprueba que la localización esté activada.',3:'La ubicación ha tardado demasiado. Prueba al aire libre o con Wi‑Fi y GPS activos.'};
       setStatus(messages[lastError?.code]||('No se pudo obtener la ubicación: '+(lastError?.message||'error desconocido')),'error');
     }
   }finally{
     locating=false;if(button){button.disabled=false;button.textContent=previous}
   }
 }
+const ECLIPSE_INFO={
+ lunar2026:{titleEs:'Eclipse lunar parcial · 27–28 agosto 2026',titleEn:'Partial lunar eclipse · 27–28 August 2026',textEs:'Eclipse lunar parcial muy profundo. El mapa muestra qué fases son visibles desde cada región según la posición de la Luna sobre el horizonte.',textEn:'A very deep partial lunar eclipse. The map shows which phases are visible from each region according to whether the Moon is above the horizon.'},
+ solar2027:{titleEs:'Eclipse solar total · 2 agosto 2027',titleEn:'Total solar eclipse · 2 August 2027',textEs:'La franja de totalidad atraviesa el Atlántico, el sur de España, norte de África y Oriente Próximo. La franja central se dibuja con coordenadas publicadas por NASA GSFC.',textEn:'The path of totality crosses the Atlantic, southern Spain, North Africa, and the Middle East. The central path is drawn from coordinates published by NASA GSFC.'}
+};
+let eventInfoMap=null,eventInfoOverlayLayers=[];
+const dm=(d,m,s=0,sign=1)=>sign*(Math.abs(d)+m/60+s/3600);
+const SOLAR_PATH_2027={
+ north:[
+ [dm(28,48),-dm(44,56.6)],[dm(30,43.3),-dm(38,53.6)],[dm(34,37.2),-dm(23,29.5)],[dm(35,58.3),-dm(15,16.9)],[dm(36,36),-dm(8,57)],[dm(36,48.9),-dm(3,38.2)],[dm(36,44.8),dm(0,59.6)],[dm(36,27.9),dm(5,7.4)],[dm(36,0.8),dm(8,51.4)],[dm(35,25.4),dm(12,15.9)],[dm(34,42.8),dm(15,24.3)],[dm(33,54.2),dm(18,18.7)],[dm(33,0.2),dm(21,1.3)],[dm(32,1.4),dm(23,33.5)],[dm(30,58.3),dm(25,56.8)],[dm(29,51.2),dm(28,12.3)],[dm(28,40.5),dm(30,21.2)],[dm(27,26.2),dm(32,24.5)],[dm(26,8.7),dm(34,23.2)],[dm(24,48),dm(36,18.2)],[dm(23,24),dm(38,10.3)],[dm(21,56.9),dm(40,0.6)],[dm(20,26.5),dm(41,50)],[dm(18,52.7),dm(43,39.5)],[dm(17,15.3),dm(45,30.2)],[dm(15,34),dm(47,23.5)],[dm(13,48.4),dm(49,20.8)],[dm(11,58),dm(51,24.1)],[dm(10,2),dm(53,35.7)],[dm(7,59.2),dm(55,58.9)],[dm(5,48.1),dm(58,38.5)],[dm(3,26.1),dm(61,41.7)],[dm(0,48.8),dm(65,21.5)],[-dm(2,13.1),dm(70,4.9)],[-dm(6,8.3),dm(77,16.4)],[-dm(11,38),dm(90,50.3)]],
+ south:[
+ [dm(27,7.3),-dm(44,1.4)],[dm(30,2.1),-dm(34,13.5)],[dm(32,53.8),-dm(21,38.9)],[dm(34,1.3),-dm(14,4.2)],[dm(34,31.7),-dm(8,9.1)],[dm(34,40.2),-dm(3,10.2)],[dm(34,33.6),dm(1,10.8)],[dm(34,15.4),dm(5,3.6)],[dm(33,48.1),dm(8,34.3)],[dm(33,13.1),dm(11,47)],[dm(32,31.6),dm(14,44.8)],[dm(31,44.4),dm(17,29.7)],[dm(30,52.3),dm(20,3.8)],[dm(29,55.8),dm(22,28.5)],[dm(28,55.1),dm(24,45.1)],[dm(27,50.6),dm(26,54.8)],[dm(26,42.6),dm(28,58.5)],[dm(25,31.2),dm(30,57.3)],[dm(24,16.5),dm(32,52)],[dm(22,58.5),dm(34,43.5)],[dm(21,37.4),dm(36,32.6)],[dm(20,13.1),dm(38,20.2)],[dm(18,45.4),dm(40,7.2)],[dm(17,14.3),dm(41,54.6)],[dm(15,39.5),dm(43,43.5)],[dm(14,0.8),dm(45,35)],[dm(12,17.7),dm(47,30.7)],[dm(10,29.8),dm(49,32.4)],[dm(8,36.3),dm(51,42.3)],[dm(6,36.1),dm(54,3.7)],[dm(4,27.8),dm(56,40.9)],[dm(2,9),dm(59,40.9)],[-dm(0,24.5),dm(63,15.6)],[-dm(3,20.7),dm(67,49.1)],[-dm(7,2.8),dm(74,30.8)],[-dm(13,19.9),dm(90,3)]],
+ center:[
+ [dm(27,57.7),-dm(44,28.6)],[dm(30,29.3),-dm(36,14)],[dm(33,46.2),-dm(22,31.1)],[dm(35,0.1),-dm(14,38.4)],[dm(35,33.9),-dm(8,31.3)],[dm(35,44.6),-dm(3,22.9)],[dm(35,39.1),dm(1,6.3)],[dm(35,21.6),dm(5,6.3)],[dm(34,54.3),dm(8,43.5)],[dm(34,19.1),dm(12,1.9)],[dm(33,37.1),dm(15,4.8)],[dm(32,49.2),dm(17,54.4)],[dm(31,56.2),dm(20,32.6)],[dm(30,58.5),dm(23,1)],[dm(29,56.6),dm(25,20.8)],[dm(28,50.9),dm(27,33.4)],[dm(27,41.5),dm(29,39.6)],[dm(26,28.7),dm(31,40.6)],[dm(25,12.6),dm(33,37.3)],[dm(23,53.3),dm(35,30.5)],[dm(22,30.8),dm(37,21.1)],[dm(21,5.1),dm(39,10)],[dm(19,36.1),dm(40,58.2)],[dm(18,3.7),dm(42,46.6)],[dm(16,27.6),dm(44,36.4)],[dm(14,47.6),dm(46,28.8)],[dm(13,3.3),dm(48,25.3)],[dm(11,14.1),dm(50,27.7)],[dm(9,19.4),dm(52,38.5)],[dm(7,18),dm(55,0.8)],[dm(5,8.3),dm(57,39.1)],[dm(2,47.9),dm(60,40.6)],[dm(0,12.6),dm(64,17.7)],[-dm(2,46.3),dm(68,55.9)],[-dm(6,34.5),dm(75,51.1)],[-dm(12,29),dm(90,26.5)]]
+};
+const LUNAR_PHASE_2026={P1:new Date('2026-08-28T01:23:55Z'),U1:new Date('2026-08-28T02:33:48Z'),MAX:new Date('2026-08-28T04:12:49Z'),U4:new Date('2026-08-28T05:51:55Z'),P4:new Date('2026-08-28T07:01:41Z')};
+function clearEventMap(){if(eventInfoMap){eventInfoMap.remove();eventInfoMap=null}eventInfoOverlayLayers=[];const el=$('#eventInteractiveMap');if(el)el.innerHTML=''}
+function mapBase(){
+  const map=L.map('eventInteractiveMap',{worldCopyJump:true,zoomControl:true,minZoom:1,maxZoom:8,preferCanvas:true});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:8,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  return map;
+}
+function solarLegend(){return `<div class="legend-row"><span class="legend-swatch" style="background:#ff4d6d"></span>${appLanguage==='en'?'Path of totality':'Franja de totalidad'}</div><div class="legend-row"><span class="legend-line"></span>${appLanguage==='en'?'Central line':'Línea central'}</div><div class="legend-row"><span class="legend-swatch" style="background:rgba(255,190,110,.5)"></span>${appLanguage==='en'?'Partial-visibility guide':'Guía visual de parcialidad'}</div>`}
+function renderSolarMap(){
+  eventInfoMap=mapBase();const m=eventInfoMap;
+  // Soft, brand-styled partial-visibility guide. The totality corridor itself uses NASA path coordinates.
+  const center=SOLAR_PATH_2027.center;
+  [4200000,3000000,1800000].forEach((radius,i)=>{center.filter((_,idx)=>idx%3===0).forEach(p=>L.circle(p,{radius,stroke:false,fillColor:['#8f6bb8','#ef9aa8','#ffd08a'][i],fillOpacity:[.035,.045,.055][i],interactive:false}).addTo(m))});
+  const corridor=[...SOLAR_PATH_2027.north,...SOLAR_PATH_2027.south.slice().reverse()];
+  L.polygon(corridor,{color:'#ff5d6c',weight:1.2,fillColor:'#ff5d7a',fillOpacity:.24,interactive:false}).addTo(m);
+  L.polyline(SOLAR_PATH_2027.north,{color:'#ff8a9a',weight:1.6,opacity:.9,interactive:false}).addTo(m);
+  L.polyline(SOLAR_PATH_2027.south,{color:'#ff8a9a',weight:1.6,opacity:.9,interactive:false}).addTo(m);
+  L.polyline(center,{color:'#ff7043',weight:2.4,dashArray:'7 7',opacity:.95,interactive:false}).addTo(m);
+  L.circleMarker([25.505,33.183],{radius:5,color:'#fff',weight:1,fillColor:'#ff7043',fillOpacity:1}).bindTooltip(appLanguage==='en'?'Greatest eclipse':'Máximo global',{direction:'top'}).addTo(m);
+  m.fitBounds(L.latLngBounds(corridor),{padding:[16,16]});
+  $('#eventMapLegend').innerHTML=solarLegend();
+  $('#eventInfoSource').innerHTML=(appLanguage==='en'?'Totality-path data: Fred Espenak, NASA GSFC. Basemap: OpenStreetMap. Surrounding colored bands are a visual guide, not exact obscuration contours.':'Datos de la franja de totalidad: Fred Espenak, NASA GSFC. Mapa base: OpenStreetMap. Las bandas de color exteriores son una guía visual, no contornos exactos de obscuración.');
+}
+function julianDay(date){return date.getTime()/86400000+2440587.5}
+function gmstDeg(date){const jd=julianDay(date),T=(jd-2451545)/36525;let v=280.46061837+360.98564736629*(jd-2451545)+.000387933*T*T-(T*T*T)/38710000;return ((v%360)+360)%360}
+function normLon(x){return ((x+540)%360)-180}
+function lunarSubpoint(date){
+  try{const v=Astronomy.GeoVector(Astronomy.Body.Moon,date,true),rot=Astronomy.Rotation_EQJ_EQD(date),rv=Astronomy.RotateVector(rot,v),eq=Astronomy.EquatorFromVector(rv);return {lat:eq.dec,lon:normLon(eq.ra*15-gmstDeg(date))}}catch(_){return {lat:0,lon:0}}
+}
+function visibleFrom(lat,lon,sub){const r=Math.PI/180;return Math.sin(lat*r)*Math.sin(sub.lat*r)+Math.cos(lat*r)*Math.cos(sub.lat*r)*Math.cos((lon-sub.lon)*r)>0}
+function buildLunarVisibilityOverlay(){
+  const W=720,H=340,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d'),img=ctx.createImageData(W,H),subs={};for(const [k,d] of Object.entries(LUNAR_PHASE_2026))subs[k]=lunarSubpoint(d);
+  const colors=[[74,78,91,122],[105,106,142,88],[125,103,157,92],[214,139,150,92],[235,176,164,88]];
+  for(let y=0;y<H;y++){const lat=85-(170*y/(H-1));for(let x=0;x<W;x++){const lon=-180+(360*x/(W-1));const p1=visibleFrom(lat,lon,subs.P1),u1=visibleFrom(lat,lon,subs.U1),mx=visibleFrom(lat,lon,subs.MAX),u4=visibleFrom(lat,lon,subs.U4),p4=visibleFrom(lat,lon,subs.P4);let cat=0;if(p1&&p4)cat=4;else if(u1&&u4)cat=3;else if(u1||mx||u4)cat=2;else if(p1||p4)cat=1;const c=colors[cat],i=(y*W+x)*4;img.data[i]=c[0];img.data[i+1]=c[1];img.data[i+2]=c[2];img.data[i+3]=c[3]}}
+  ctx.putImageData(img,0,0);return canvas.toDataURL('image/png');
+}
+function lunarLegend(){const en=appLanguage==='en';return `<div class="legend-row"><span class="legend-swatch" style="background:rgba(235,176,164,.85)"></span>${en?'Entire eclipse visible':'Eclipse completo visible'}</div><div class="legend-row"><span class="legend-swatch" style="background:rgba(214,139,150,.8)"></span>${en?'All partial phase visible':'Toda la fase parcial visible'}</div><div class="legend-row"><span class="legend-swatch" style="background:rgba(125,103,157,.75)"></span>${en?'Some partial phase visible':'Parte de la fase parcial visible'}</div><div class="legend-row"><span class="legend-swatch" style="background:rgba(105,106,142,.75)"></span>${en?'Only penumbral phase visible':'Solo fase penumbral visible'}</div><div class="legend-row"><span class="legend-swatch" style="background:rgba(74,78,91,.85)"></span>${en?'Not visible':'No visible'}</div>`}
+function renderLunarMap(){
+  eventInfoMap=mapBase();const m=eventInfoMap,overlay=buildLunarVisibilityOverlay();L.imageOverlay(overlay,[[-85,-180],[85,180]],{opacity:.9,interactive:false}).addTo(m);m.setView([15,-25],2);$('#eventMapLegend').innerHTML=lunarLegend();$('#eventInfoSource').innerHTML=(appLanguage==='en'?'Visibility zones calculated in Eclipse Tracker from the Moon’s astronomical position at NASA phase times (P1, U1, maximum, U4, P4). Basemap: OpenStreetMap.':'Zonas de visibilidad calculadas por Eclipse Tracker a partir de la posición astronómica de la Luna en los tiempos NASA de P1, U1, máximo, U4 y P4. Mapa base: OpenStreetMap.');
+}
+function openEventPicker(){$('#eventPicker').classList.remove('hidden')}
+function openEventInfo(mode){
+  const data=ECLIPSE_INFO[mode];if(!data)return;const title=appLanguage==='en'?data.titleEn:data.titleEs;$('#eventInfoTitle').textContent=title;$('#eventInfoText').textContent=appLanguage==='en'?data.textEn:data.textEs;$('#eventInfoModal').classList.add('open');$('#eventInfoModal').setAttribute('aria-hidden','false');const wrap=$('#eventInfoMapWrap'),status=$('#eventInfoMapStatus');wrap.classList.remove('loaded','error');status.textContent=appLanguage==='en'?'Building interactive map…':'Generando mapa interactivo…';clearEventMap();requestAnimationFrame(()=>requestAnimationFrame(()=>{try{if(!window.L)throw new Error('Leaflet unavailable');mode==='lunar2026'?renderLunarMap():renderSolarMap();wrap.classList.add('loaded');setTimeout(()=>eventInfoMap?.invalidateSize(),60)}catch(err){console.error(err);wrap.classList.add('error');status.textContent=appLanguage==='en'?'The interactive map could not be loaded. Check your internet connection.':'No se ha podido cargar el mapa interactivo. Comprueba la conexión a Internet.'}}));
+}
+function closeEventInfo(){clearEventMap();$('#eventInfoModal').classList.remove('open');$('#eventInfoModal').setAttribute('aria-hidden','true')}
 function openHelp(){const modal=$('#helpModal');if(!modal)return;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#helpClose')?.focus(),0)}
 function closeHelp(){const modal=$('#helpModal');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';$('#helpToggle')?.focus()}
 function finishBoot(){
@@ -1232,15 +1723,30 @@ function finishBoot(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('app-booting')));
 }
 function initApp(){
-  preloadMediaSprite();
-  loadTheme();
-  loadLanguage({refresh:false});
-  syncMobileSimulationControls();
+  // v3.3: bind the eclipse selector FIRST. These controls must remain usable
+  // even if audio, responsive layout, maps or another optional subsystem fails.
+  document.querySelectorAll('[data-select-eclipse]').forEach(b=>{
+    b.addEventListener('click',()=>selectEclipseMode(b.dataset.selectEclipse));
+  });
+  document.querySelectorAll('[data-event-info]').forEach(b=>{
+    b.addEventListener('click',()=>openEventInfo(b.dataset.eventInfo));
+  });
+  $('#eventInfoClose')?.addEventListener('click',closeEventInfo);
+  document.querySelectorAll('[data-event-info-close]').forEach(el=>el.addEventListener('click',closeEventInfo));
+  $('#eventMenuToggle')?.addEventListener('click',openEventPicker);
+  openEventPicker();
+
+  try{ preloadMediaSprite(); }catch(err){ console.warn('Audio preload skipped',err); }
+  try{ setModeText(); }catch(err){ console.warn('Mode text init skipped',err); }
+  try{ loadTheme(); }catch(err){ console.warn('Theme init skipped',err); }
+  try{ loadLanguage({refresh:false}); }catch(err){ console.warn('Language init skipped',err); }
+  try{ syncMobileSimulationControls(); }catch(err){ console.warn('Responsive init skipped',err); }
   const mobileLayoutQuery=window.matchMedia('(max-width:650px)');
   mobileLayoutQuery.addEventListener?.('change',syncMobileSimulationControls);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(liveMode||simRAF||simPaused))requestWakeLock();});
   const on=(id,fn)=>{const el=$(id);if(el)el.addEventListener('click',fn)};
   const onAudioAction=(id,fn)=>{const el=$(id);if(!el)return;el.addEventListener('click',event=>{primeAllAudioFromGesture();fn(event)});};
+
   on('#themeToggle',toggleTheme);on('#languageToggle',toggleLanguage);on('#helpToggle',openHelp);on('#helpClose',closeHelp);on('#helpUnderstood',closeHelp);document.querySelectorAll('[data-help-close]').forEach(el=>el.addEventListener('click',closeHelp));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#helpModal')?.classList.contains('open'))closeHelp()});on('#calculate',calculate);$('#coordinates')?.addEventListener('keydown',e=>{if(e.key==='Enter')calculate()});
   onAudioAction('#readyLive',startLiveMode);
   onAudioAction('#simulate',()=>startSimulation('full'));
@@ -1257,6 +1763,7 @@ function initApp(){
   if($('#coordinates')){$('#coordinates').value='';$('#coordinates').defaultValue='';}
   if($('#elev'))$('#elev').value='';
   resetSimulation();
+  initPreview();
   finishBoot();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initApp);else initApp();
@@ -1266,4 +1773,478 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./service-worker.js').catch(() => {});
   });
 }
+
+// v2.9: interactive quick preview timeline.
+// Visible as soon as an eclipse has been calculated; hidden during LIVE/simulation.
+function previewBusy(){
+  return !!(liveMode || simRAF || simPaused || $('#stage')?.classList.contains('simulation-active') || $('#stage')?.classList.contains('live-active'));
+}
+function previewSchedule(){
+  if(!events || events.length<2)return null;
+  const s=todaySchedule();
+  if(s&&Number.isFinite(s.partial_begin)&&Number.isFinite(s.partial_end))return s;
+  // Fallback: build a continuous virtual schedule directly from the calculated contacts.
+  const first=events.find(e=>e.key==='partial_begin')||events[0];
+  const last=events.find(e=>e.key==='partial_end')||events[events.length-1];
+  if(!first?.date||!last?.date)return null;
+  const out={};
+  const base=first.date.getTime();
+  events.forEach(e=>{out[e.key]=(e.date.getTime()-base)/1000});
+  if(!Number.isFinite(out.partial_begin))out.partial_begin=0;
+  if(!Number.isFinite(out.partial_end))out.partial_end=(last.date.getTime()-base)/1000;
+  out.__previewFallback=true;
+  return out;
+}
+function previewDateForVirtual(v,s){
+  if(s?.__previewFallback){
+    const first=events.find(e=>e.key==='partial_begin')||events[0];
+    return new Date(first.date.getTime()+(v-s.partial_begin)*1000);
+  }
+  return actualDateForVirtual(v,s);
+}
+function previewAltitude(v,s){
+  try{
+    const d=previewDateForVirtual(v,s);
+    const h=selectedEclipseMode==='lunar2026'?moonHorizontalAt(d):sunHorizontalAt(d);
+    return Number(h?.altitude);
+  }catch(_){return NaN}
+}
+function applyPreviewHorizon(v,s){
+  const stage=$('#stage');if(!stage)return;
+  const alt=previewAltitude(v,s);
+  stage.classList.toggle('preview-below-horizon',Number.isFinite(alt)&&alt<=0);
+}
+function renderPreview(){
+  const range=$('#eclipsePreviewRange'),s=previewSchedule();
+  if(!range||!s||previewBusy())return;
+  const p=Math.max(0,Math.min(1,Number(range.value)/1000));
+  range.style.setProperty('--preview-pos',(p*100).toFixed(2)+'%');
+  const v=s.partial_begin+(s.partial_end-s.partial_begin)*p;
+  const g=setVisualAtVirtualTime(v,s);
+  applyPreviewHorizon(v,s);
+  const d=previewDateForVirtual(v,s);
+  $('#simTime').textContent=fmtClock(d);
+  $('#simPercent').textContent=((g?.obscuration||0)*100).toFixed(1)+tr('eclipsePercent');
+  updateLiveSunAltitude(d,selectedEclipseMode==='lunar2026'?(appLanguage==='en'?'Moon altitude in preview':'Altura de la Luna en vista rápida'):(appLanguage==='en'?'Sun altitude in preview':'Altura del Sol en vista rápida'));
+}
+function showPreviewTimeline(){
+  const wrap=$('#eclipsePreview');
+  if(!wrap)return;
+  const canShow=!!eclipse&&events.length>=2&&!previewBusy();
+  wrap.style.display=canShow?'flex':'none';
+  if(canShow){
+    initPreview();
+    renderPreview();
+  }else $('#stage')?.classList.remove('preview-below-horizon');
+}
+function hidePreviewTimeline(){
+  const wrap=$('#eclipsePreview');if(wrap)wrap.style.display='none';
+  $('#stage')?.classList.remove('preview-below-horizon');
+}
+function syncPreview(){showPreviewTimeline()}
+function initPreview(){
+  const range=$('#eclipsePreviewRange');
+  if(!range||range.dataset.bound==='1')return;
+  range.dataset.bound='1';
+  range.addEventListener('input',renderPreview);
+  range.addEventListener('change',renderPreview);
+}
+
+
+// v3.0 — Always detach quick-preview state before LIVE or a simulation starts.
+function resetQuickPreviewForRun(){
+  const r=document.querySelector('#eclipsePreviewRange');
+  const w=document.querySelector('#eclipsePreview');
+  if(r){ r.value='0'; r.style.setProperty('--preview-pos','0%'); }
+  if(w) w.hidden=true;
+  document.querySelector('#stage')?.classList.remove('preview-below-horizon');
+  // Force the normal renderer to own the scene again on the next frame.
+  if(typeof simRAF!=='undefined' && simRAF){ try{cancelAnimationFrame(simRAF)}catch(_){} }
+}
+
+
+document.addEventListener('click',function(e){
+  if(e.target.closest('#readyLive,#simulate,#simulateC2,[data-action="simulate"],[data-action="live"]')){
+    resetQuickPreviewForRun();
+  }
+},true);
+
+
+// v3.0 — Interactive map recovery after opening + Información.
+function repairVisibleEventMap(){
+  requestAnimationFrame(()=>setTimeout(()=>{
+    try{
+      if(typeof eventInfoLeafletMap!=='undefined' && eventInfoLeafletMap) eventInfoLeafletMap.invalidateSize(true);
+      if(typeof infoMap!=='undefined' && infoMap?.invalidateSize) infoMap.invalidateSize(true);
+      if(typeof eventMap!=='undefined' && eventMap?.invalidateSize) eventMap.invalidateSize(true);
+    }catch(_){}
+  },80));
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-info],.event-info-btn,#lunarInfoBtn,#solarInfoBtn')) repairVisibleEventMap();
+});
+
+
+function updateNextPhaseDateLineV31(){
+ const el=document.querySelector('#nextPhaseDate');if(!el)return;
+ const now=new Date();
+ const e=(events||[]).find(x=>x?.date instanceof Date&&x.date>=now)||(events||[]).at(-1);
+ if(!e?.date){el.textContent='';return}
+ el.textContent=new Intl.DateTimeFormat(appLanguage==='en'?'en-GB':'es-ES',
+ {weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(e.date);
+}
+setInterval(updateNextPhaseDateLineV31,1000);
+
+function applyLunarCenteredV31(g){
+ const moon=document.querySelector('#lunarMoon');if(!moon)return;
+ document.querySelector('#stage')?.classList.add('lunar-mode');
+ moon.style.left='50%';moon.style.top='54%';moon.style.transform='translate(-50%,-50%)';
+ let c=Number(g?.obscuration);if(!Number.isFinite(c))c=Number(g?.fraction);if(!Number.isFinite(c))c=0;
+ c=Math.max(0,Math.min(1,c));
+ moon.style.setProperty('--eclipse-dark',c.toFixed(3));
+ moon.style.setProperty('--eclipse-red',Math.max(0,Math.min(1,(c-.65)/.35)).toFixed(3));
+}
+
+function setLunarVisualAtVirtualTime(v,schedule){
+  const st=$('#stage'), moon=$('#lunarMoon'), umbra=$('#lunarUmbra'), penumbra=$('#lunarPenumbra'), vis=$('#lunarVisibility');
+  const g=calibratedLunarGeometryV312(v,schedule);
+  if(!st||!moon||!g)return g;
+
+  document.body.dataset.eclipseMode='lunar2026';
+  st.classList.add('lunar-mode');
+  st.classList.remove('totality','near-totality','diamond','baily','c3','annularity');
+
+  // Moon is ALWAYS fixed in the centre and uses the same 216 px diameter as solar mode.
+  const moonRadiusPx=108;
+  moon.style.width=moon.style.height='216px';
+  moon.style.left='50%';
+  moon.style.top='48%';
+  moon.style.transform='translate(-50%,-50%)';
+
+  // Convert the real topocentric shadow position to screen pixels.
+  // g.dx: right on the local sky. g.dy: up on the local sky.
+  // CSS Y grows downward, therefore only the vertical component is inverted.
+  const pxPerDegree=moonRadiusPx/Math.max(.001,g.moonRadius);
+  // g.dx = visual right, g.dy = visual up in the observer's local tangent plane.
+  const shadowX=g.dx*pxPerDegree;
+  const shadowY=-g.dy*pxPerDegree;
+  const umbraDiameter=Math.max(1,g.umbraRadius*pxPerDegree*2);
+  const penumbraDiameter=Math.max(1,g.penumbraRadius*pxPerDegree*2);
+
+  // External outlines: Earth shadow moves, Moon does not.
+  if(umbra){
+    umbra.style.width=umbra.style.height=umbraDiameter+'px';
+    umbra.style.left='50%';umbra.style.top='48%';
+    umbra.style.transform=`translate(-50%,-50%) translate(${shadowX.toFixed(2)}px,${shadowY.toFixed(2)}px)`;
+  }
+  if(penumbra){
+    penumbra.style.width=penumbra.style.height=penumbraDiameter+'px';
+    penumbra.style.left='50%';penumbra.style.top='48%';
+    penumbra.style.transform=`translate(-50%,-50%) translate(${shadowX.toFixed(2)}px,${shadowY.toFixed(2)}px)`;
+  }
+
+  // Shadow masks are clipped by the Moon itself, producing the real moving bite.
+  let penMask=moon.querySelector('.lunar-penumbra-mask');
+  if(!penMask){
+    penMask=document.createElement('div');
+    penMask.className='lunar-penumbra-mask';
+    moon.appendChild(penMask);
+  }
+  let umbMask=moon.querySelector('.lunar-umbra-mask');
+  if(!umbMask){
+    umbMask=document.createElement('div');
+    umbMask.className='lunar-umbra-mask';
+    moon.appendChild(umbMask);
+  }
+
+  // Coordinates are relative to the Moon's own top-left corner.
+  const cx=moonRadiusPx+shadowX, cy=moonRadiusPx+shadowY;
+  penMask.style.width=penMask.style.height=penumbraDiameter+'px';
+  penMask.style.left=cx+'px';penMask.style.top=cy+'px';
+  umbMask.style.width=umbMask.style.height=umbraDiameter+'px';
+  umbMask.style.left=cx+'px';umbMask.style.top=cy+'px';
+
+  // Red/burgundy tone appears progressively only at deep umbral coverage.
+  umbMask.classList.toggle('deep',g.obscuration>=.55);
+
+  const visible=g.moon?.altitude>-.5;
+  if(vis){
+    vis.classList.toggle('show',!visible);
+    vis.textContent=appLanguage==='en'?'Moon below the horizon at this time':'Luna bajo el horizonte en este momento';
+  }
+
+  const p1=schedule.partial_begin,u1=schedule.total_begin,pk=schedule.peak,u4=schedule.total_end,p4=schedule.partial_end;
+let label='';
+  if(v<p1)label=appLanguage==='en'?'Countdown to P1':'Cuenta atrás para P1';
+  else if(v<u1)label=appLanguage==='en'?'Penumbral phase':'Fase penumbral';
+  else if(v<pk)label=appLanguage==='en'?'Partial lunar eclipse · increasing':'Eclipse lunar parcial · creciente';
+  else if(Math.abs(v-pk)<2)label=appLanguage==='en'?`Maximum lunar eclipse · ${(g.obscuration*100).toFixed(1)}%`:`Máximo eclipse lunar · ${(g.obscuration*100).toFixed(1)}%`;
+  else if(v<u4)label=appLanguage==='en'?'Partial lunar eclipse · decreasing':'Eclipse lunar parcial · decreciente';
+  else if(v<p4)label=appLanguage==='en'?'Penumbral phase · ending':'Fase penumbral · final';
+  else label=appLanguage==='en'?'P4 · eclipse ended':'P4 · eclipse finalizado';
+
+  $('#stageLabel').textContent=label;
+  st.dataset.geometry=`Moon-shadow separation ${g.separation.toFixed(4)}°`;
+  return g;
+}
+
+function repairInfoMapV31(){
+ requestAnimationFrame(()=>setTimeout(()=>{
+  try{
+   if(typeof renderInteractiveEventMap==='function')renderInteractiveEventMap();
+   if(typeof initEventMap==='function')initEventMap();
+   if(typeof eventInfoLeafletMap!=='undefined'&&eventInfoLeafletMap?.invalidateSize)eventInfoLeafletMap.invalidateSize(true);
+   if(typeof infoMap!=='undefined'&&infoMap?.invalidateSize)infoMap.invalidateSize(true);
+   if(typeof eventMap!=='undefined'&&eventMap?.invalidateSize)eventMap.invalidateSize(true);
+  }catch(e){console.error('Map repair',e)}
+ },100));
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-info],.event-info-btn,#lunarInfoBtn,#solarInfoBtn,[data-event-info]'))repairInfoMapV31();
+});
+
+
+// v3.4 — lock lunar Moon apparent size to the same 216 px used by the solar Moon.
+function lockLunarMoonSizeV34(){
+  const moon=document.querySelector('#lunarMoon');
+  if(!moon)return;
+  moon.style.width='216px';
+  moon.style.height='216px';
+  moon.style.left='50%';
+  moon.style.top='48%';
+  moon.style.transform='translate(-50%,-50%)';
+}
+
+
+document.addEventListener('DOMContentLoaded',()=>setTimeout(lockLunarMoonSizeV34,0),{once:true});
+
+
+// v3.5 quick preview timeline
+function previewHasLocationV35(){
+  return !!(eclipse && observer && Array.isArray(events) && events.length>=2);
+}
+function previewRunningV35(){
+  return !!(liveMode || simRAF || simPaused || $('#stage')?.classList.contains('simulation-active') || $('#stage')?.classList.contains('live-active'));
+}
+function previewScheduleV35(){
+  if(!previewHasLocationV35())return null;
+
+  // Preview deliberately includes 10 min before P1/C1 and 10 min after P4/C4,
+  // so the user sees the complete approach and departure rather than stopping at tangency.
+  const PAD=900;
+
+  try{
+    const s=todaySchedule();
+    if(s&&Number.isFinite(s.partial_begin)&&Number.isFinite(s.partial_end)){
+      return {...s,preview_begin:s.partial_begin-PAD,preview_end:s.partial_end+PAD};
+    }
+  }catch(_){}
+
+  const first=events.find(e=>e.key==='partial_begin')||events[0];
+  const last=events.find(e=>e.key==='partial_end')||events[events.length-1];
+  if(!first?.date||!last?.date)return null;
+
+  const base=first.date.getTime(),out={};
+  events.forEach(e=>out[e.key]=(e.date.getTime()-base)/1000);
+  if(!Number.isFinite(out.partial_begin))out.partial_begin=0;
+  if(!Number.isFinite(out.partial_end))out.partial_end=(last.date.getTime()-base)/1000;
+  out.preview_begin=out.partial_begin-PAD;
+  out.preview_end=out.partial_end+PAD;
+  return out;
+}
+function showPreviewTimelineV35(){
+  const wrap=$('#eclipsePreview');
+  if(!wrap)return;
+  wrap.hidden=!(previewHasLocationV35()&&!previewRunningV35());
+}
+function hidePreviewTimelineV35(){
+  const wrap=$('#eclipsePreview');if(wrap)wrap.hidden=true;
+}
+function renderPreviewTimelineV36(){
+  const range=$('#eclipsePreviewRange'),schedule=previewScheduleV35();
+  if(!range||!schedule||previewRunningV35())return;
+
+  const p=Math.max(0,Math.min(1,Number(range.value)/1000));
+  range.style.setProperty('--preview-pos',(p*100).toFixed(2)+'%');
+
+  const previewStart=Number.isFinite(schedule.preview_begin)?schedule.preview_begin:schedule.partial_begin;
+  const previewEnd=Number.isFinite(schedule.preview_end)?schedule.preview_end:schedule.partial_end;
+  const v=previewStart+(previewEnd-previewStart)*p;
+
+  const g=setVisualAtVirtualTime(v,schedule);
+
+  try{
+    const d=actualDateForVirtual(v,schedule);
+    if($('#simTime'))$('#simTime').textContent=fmtClock(d);
+  }catch(_){}
+
+  if($('#simPercent')){
+    const pct=selectedEclipseMode==='lunar2026'
+      ?Math.max(0,Math.min(100,(g?.obscuration||0)*100))
+      :eclipsePercent(v,schedule);
+    $('#simPercent').textContent=pct.toFixed(1)+tr('eclipsePercent');
+  }
+}
+function initPreviewTimelineV35(){
+  const range=$('#eclipsePreviewRange');
+  if(!range||range.dataset.boundV35==='1')return;
+  range.dataset.boundV35='1';
+  range.addEventListener('input',renderPreviewTimelineV36);
+  range.addEventListener('change',renderPreviewTimelineV36);
+  range.addEventListener('pointermove',e=>{if(e.buttons===1)renderPreviewTimelineV36();});
+  showPreviewTimelineV35();
+}
+
+
+document.addEventListener('DOMContentLoaded',()=>setTimeout(initPreviewTimelineV35,0),{once:true});
+
+
+function resetPreviewStateV36(){
+  const range=$('#eclipsePreviewRange');
+  if(range){range.value='0';range.style.setProperty('--preview-pos','0%')}
+  hidePreviewTimelineV35();
+
+  // Remove any visual state left by timeline preview.
+  const moon=$('#lunarMoon');
+  moon?.querySelectorAll('.lunar-penumbra-mask,.lunar-umbra-mask').forEach(n=>n.remove());
+  $('#stage')?.classList.remove('preview-below-horizon');
+
+  // Simulation/LIVE will immediately render its own starting instant.
+}
+
+
+function lunarOrientationDiagnostic(date){
+  const g=lunarShadowGeometry(date);
+  if(!g)return null;
+  return {
+    time:date.toISOString(),
+    observer:{lat:currentLat,lon:currentLon},
+    shadowRightDeg:g.dx,
+    shadowUpDeg:g.dy,
+    separationDeg:g.separation,
+    umbralCoverage:g.obscuration,
+    moonAltitude:g.moon?.altitude,
+    moonAzimuth:g.moon?.azimuth
+  };
+}
+
+
+// v3.11 — convert virtual preview seconds to the correct astronomical date,
+// including the pre-P1 and post-P4 preview tails.
+function actualDateForPreviewV311(v,schedule){
+  const anchor=events.find(e=>e.key==='partial_begin')||events[0];
+  if(!anchor?.date)return new Date();
+
+  // All virtual schedule values are measured from the same local-day clock system.
+  // The difference v - partial_begin is therefore the exact elapsed seconds
+  // relative to the real P1/C1 contact, even when v lies before P1 or after P4.
+  return new Date(anchor.date.getTime()+(v-schedule.partial_begin)*1000);
+}
+
+
+// v3.12 — phase-calibrated lunar shadow path.
+// Direction/angle remains fully topocentric. Separation is calibrated so the
+// shadow crosses P1, U1, MAX, U4 and P4 continuously and exactly.
+function separationForOverlapFractionV312(rMoon,rShadow,target){
+  target=Math.max(0,Math.min(1,target));
+  if(target<=0)return rMoon+rShadow;
+  const full=Math.min(1,(rShadow*rShadow)/(rMoon*rMoon));
+  if(target>=full)return Math.abs(rShadow-rMoon);
+
+  let lo=Math.abs(rShadow-rMoon), hi=rMoon+rShadow;
+  for(let i=0;i<56;i++){
+    const mid=(lo+hi)/2;
+    const f=circleOverlapFraction(rMoon,rShadow,mid);
+    // overlap falls as separation rises
+    if(f>target)lo=mid; else hi=mid;
+  }
+  return (lo+hi)/2;
+}
+
+function lunarAnchorGeometryV312(v,schedule){
+  return lunarShadowGeometry(actualDateForVirtual(v,schedule));
+}
+
+function calibratedLunarGeometryV312(v,schedule){
+  const raw=lunarShadowGeometry(actualDateForVirtual(v,schedule));
+  if(!raw)return raw;
+
+  const p1=schedule.partial_begin,u1=schedule.total_begin,pk=schedule.peak,u4=schedule.total_end,p4=schedule.partial_end;
+  if(![p1,u1,pk,u4,p4].every(Number.isFinite))return raw;
+
+  // Calculate physical radii at the five real contacts.
+  const gp1=lunarAnchorGeometryV312(p1,schedule);
+  const gu1=lunarAnchorGeometryV312(u1,schedule);
+  const gpk=lunarAnchorGeometryV312(pk,schedule);
+  const gu4=lunarAnchorGeometryV312(u4,schedule);
+  const gp4=lunarAnchorGeometryV312(p4,schedule);
+  if(!gp1||!gu1||!gpk||!gu4||!gp4)return raw;
+
+  // Exact contact constraints.
+  const sP1=gp1.penumbraRadius+gp1.moonRadius;
+  const sU1=gu1.umbraRadius+gu1.moonRadius;
+  const maxTarget=Math.max(0,Math.min(1,Number(eclipse?.obscuration)||Number(lunarRawEclipse?.obscuration)||0));
+  const sMAX=separationForOverlapFractionV312(gpk.moonRadius,gpk.umbraRadius,maxTarget);
+  const sU4=gu4.umbraRadius+gu4.moonRadius;
+  const sP4=gp4.penumbraRadius+gp4.moonRadius;
+
+  // Smoothstep interpolation prevents changes in velocity at phase boundaries.
+  const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+  const mix=(a,b,t)=>a+(b-a)*smooth(t);
+
+  let targetSep;
+  if(v<p1){
+    // Continue smoothly into the pre-eclipse tail using the P1→U1 speed.
+    const speed=(sP1-sU1)/Math.max(1,u1-p1);
+    targetSep=sP1+(p1-v)*speed;
+  }else if(v<u1){
+    targetSep=mix(sP1,sU1,(v-p1)/(u1-p1));
+  }else if(v<pk){
+    targetSep=mix(sU1,sMAX,(v-u1)/(pk-u1));
+  }else if(v<u4){
+    targetSep=mix(sMAX,sU4,(v-pk)/(u4-pk));
+  }else if(v<=p4){
+    targetSep=mix(sU4,sP4,(v-u4)/(p4-u4));
+  }else{
+    // Continue naturally after P4 rather than clearing the Moon abruptly.
+    const speed=(sP4-sU4)/Math.max(1,p4-u4);
+    targetSep=sP4+(v-p4)*speed;
+  }
+
+  // Preserve the exact topocentric angle from the physical model.
+  let ux=raw.dx,uy=raw.dy;
+  const mag=Math.hypot(ux,uy);
+  if(mag>1e-9){ux/=mag;uy/=mag}
+  else{
+    // At/near maximum, use the local path tangent to avoid an undefined angle.
+    const before=lunarShadowGeometry(new Date(actualDateForVirtual(v,schedule).getTime()-30000));
+    const after=lunarShadowGeometry(new Date(actualDateForVirtual(v,schedule).getTime()+30000));
+    ux=(after?.dx||0)-(before?.dx||0);
+    uy=(after?.dy||0)-(before?.dy||0);
+    const m=Math.hypot(ux,uy)||1;ux/=m;uy/=m;
+  }
+
+  const g={...raw,dx:ux*targetSep,dy:uy*targetSep,separation:targetSep};
+  g.obscuration=circleOverlapFraction(g.moonRadius,g.umbraRadius,targetSep);
+  g.penumbral=circleOverlapFraction(g.moonRadius,g.penumbraRadius,targetSep);
+  return g;
+}
+
 </script></body></html>
+
+<style>
+/* v3.0 map repair: never show legacy broken image placeholders */
+#eventInfoMap img.event-static-map,
+.event-static-map,
+#infoMapImage,
+#eventMapImage { display:none!important; }
+#eventInfoMap,
+#eventMap,
+.event-map-canvas { min-height:360px; width:100%; display:block; }
+</style>
+
+<style>
+/* v3.0 lunar visual: no artificial red planet/disk. The Moon itself receives eclipse shading. */
+#lunarUmbraDisk,.lunar-umbra-disk,.umbra-disc,.umbra-disk,
+#earthUmbra,.earth-umbra-visual { opacity:0!important; visibility:hidden!important; }
+</style>

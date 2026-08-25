@@ -1,9 +1,10 @@
-const CACHE = 'eclipse26-v45';
+const CACHE = 'eclipse-tracker-v3.12';
 const CORE = [
   './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './icon-192.png', './icon-512.png',
-  './astro-vulpecula-logo.png', './eclipse-audio-sprite.wav',
-  'https://unpkg.com/astronomy-engine@2.1.19/astronomy.browser.min.js'
+  './astro-vulpecula-logo.png', './eclipse-audio-sprite.wav', './lunar-audio-sprite.wav',
+  'https://unpkg.com/astronomy-engine@2.1.19/astronomy.browser.min.js',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => Promise.allSettled(CORE.map(url => cache.add(url)))));
