@@ -1,8 +1,8 @@
-const CACHE = 'eclipse-tracker-v3.12';
+const CACHE = 'eclipse-tracker-v3.35';
 const CORE = [
   './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './icon-192.png', './icon-512.png',
-  './astro-vulpecula-logo.png', './eclipse-audio-sprite.wav', './lunar-audio-sprite.wav',
+  './astro-vulpecula-logo.png', './eclipse-audio-sprite.wav', './lunar-audio-sprite.wav', './extra-audio-sprite.wav',
   'https://unpkg.com/astronomy-engine@2.1.19/astronomy.browser.min.js',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
 ];

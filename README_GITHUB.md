@@ -1,4 +1,4 @@
-# Eclipse Tracker 2.1
+# Eclipse Tracker 3.20
 
 PWA para seguir dos eclipses:
 
@@ -11,3 +11,6 @@ La aplicación solicita elegir eclipse al abrir. La geolocalización no se guard
 
 
 Mapas v2.3: interactivos con Leaflet/OpenStreetMap. La franja solar de totalidad usa coordenadas NASA GSFC; el mapa lunar calcula visibilidad a partir de P1/U1/máximo/U4/P4.
+
+
+Audio v3.34: robust sample-rate-safe prerecorded alerts for solar/lunar/annular/penumbral events.
