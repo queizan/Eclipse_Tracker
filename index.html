@@ -250,6 +250,7 @@ html[data-theme="light"] #totalDuration.totality-remaining{color:#c65d00}
 .help-btn,.language-btn{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;border-radius:11px;font-size:18px}.help-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}.help-modal.open{display:flex}.help-backdrop{position:absolute;inset:0;background:#000a;backdrop-filter:blur(6px)}.help-dialog{position:relative;z-index:1;width:min(620px,100%);max-height:min(82vh,760px);overflow:auto;background:linear-gradient(180deg,#151c2c,#0d121d);border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 90px #000c;padding:24px}.help-dialog h2{margin:0 44px 18px 0}.help-close{position:absolute;right:14px;top:12px;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:25px;line-height:1;cursor:pointer}.help-steps{margin:0;padding-left:24px;display:grid;gap:14px}.help-steps li{padding-left:4px;color:var(--muted);line-height:1.5}.help-steps strong{color:var(--text)}.help-understood{width:100%;margin-top:20px}.help-modal.open~.app{overflow:hidden}html[data-theme="light"] .help-dialog{background:linear-gradient(180deg,#fff,#f4f7fb)}@media(max-width:650px){.help-modal{padding:10px}.help-dialog{padding:20px 16px;border-radius:16px;max-height:88vh}.help-dialog h2{font-size:20px}.help-steps{padding-left:20px;gap:12px}.help-steps li{font-size:14px}.help-btn,.language-btn{width:38px;height:38px}}
 
 /* Multi-eclipse selector (v2.1) */
+#eventPicker .event-card[hidden],#eventPickerEmpty[hidden]{display:none!important}
 .event-picker{position:fixed;inset:0;z-index:1600;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(3,6,14,.92);backdrop-filter:blur(16px)}
 .event-picker.hidden{display:none}.event-picker-panel{width:min(980px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#151c2c,#0c111c);box-shadow:0 30px 100px #000d;padding:26px}.event-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.event-picker-head h2{margin:0 0 5px;font-size:28px}.event-picker-head p{margin:0;color:var(--muted)}.event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.event-card{border:1px solid var(--line);border-radius:18px;background:#0a0f1a;padding:18px;display:flex;flex-direction:column;gap:12px}.event-card .event-type{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:900}.event-card-kicker{display:flex;align-items:center;gap:9px}.event-kind-icon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 28px;font-size:18px;line-height:1;border:1px solid var(--line);background:#111827}.event-kind-icon.solar{color:#ffb020;background:radial-gradient(circle at 50% 50%,#ffbd3b 0 36%,#ff8f1f 37% 56%,transparent 58%);box-shadow:0 0 14px #ff9f1c33}.event-kind-icon.lunar{color:#e8edf7;background:radial-gradient(circle at 38% 36%,#edf1f6 0 40%,#9aa3b2 42% 58%,#2f3747 60%);box-shadow:0 0 12px #a9c5ff22}.event-card h3{margin:0;font-size:20px}.event-card p{margin:0;color:var(--muted);line-height:1.45;font-size:13px}.event-card-actions{margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:9px}.event-select{background:linear-gradient(135deg,#557cff,#795dff)}.event-info{min-width:118px}.event-menu-btn{width:42px;height:42px;min-width:42px;padding:0;display:inline-grid;place-items:center;border-radius:11px;font-size:17px}.event-info-modal{position:fixed;inset:0;z-index:1700;display:none;align-items:center;justify-content:center;padding:20px}.event-info-modal.open{display:flex}.event-info-backdrop{position:absolute;inset:0;background:#000b;backdrop-filter:blur(8px)}.event-info-dialog{position:relative;z-index:1;width:min(900px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#151c2c,#0c111c);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 100px #000d}.event-info-dialog h2{margin:0 44px 8px 0}.event-info-dialog p{color:var(--muted);line-height:1.5}.event-map{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#fff}.event-info-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:24px;cursor:pointer}.event-source{font-size:11px;color:var(--muted);margin-top:8px}
 html[data-theme="light"] .event-picker-panel,html[data-theme="light"] .event-info-dialog{background:linear-gradient(180deg,#fff,#f4f7fb)}html[data-theme="light"] .event-card{background:#fff}
@@ -482,12 +483,11 @@ body[data-eclipse-mode^="lunar"] #lunarUmbra{
 #earthUmbra,.earth-umbra-visual { opacity:0!important; visibility:hidden!important; }
 </style>
 </head>
-<body data-eclipse-mode="lunar2026">
+<body data-eclipse-mode="solar2027feb">
 <div class="event-picker" id="eventPicker" aria-modal="true" role="dialog">
   <section class="event-picker-panel">
-    <div class="event-picker-head"><div><h2 id="eventPickerTitle">¿Qué eclipse quieres seguir?</h2><p id="eventPickerText">Selecciona un eclipse entre agosto de 2026 y diciembre de 2028. Podrás volver a este menú desde el botón ☰.</p></div></div>
+    <div class="event-picker-head"><div><h2 id="eventPickerTitle">¿Qué eclipse quieres seguir?</h2><p id="eventPickerText">Selecciona un eclipse desde hoy hasta diciembre de 2028. Podrás volver a este menú desde el botón ☰.</p></div></div>
     <div class="event-grid">
-      <article class="event-card"><div class="event-card-kicker"><span class="event-kind-icon lunar" aria-hidden="true"></span><div class="event-type">Eclipse lunar parcial</div></div><h3>27–28 agosto 2026</h3><p>La Luna atraviesa profundamente la penumbra y la umbra terrestre. Es el siguiente eclipse después del 12 de agosto.</p><div class="event-card-actions"><button class="btn event-select" type="button" data-select-eclipse="lunar2026">Seguir eclipse</button><button class="btn ghost event-info" type="button" data-event-info="lunar2026">+ Información</button></div></article>
       <article class="event-card"><div class="event-card-kicker"><span class="event-kind-icon solar" aria-hidden="true"></span><div class="event-type">Eclipse solar anular</div></div><h3>6 febrero 2027</h3><p>La franja de anularidad atraviesa Sudamérica, el Atlántico y el sur de África.</p><div class="event-card-actions"><button class="btn event-select" type="button" data-select-eclipse="solar2027feb">Seguir eclipse</button><button class="btn ghost event-info" type="button" data-event-info="solar2027feb">+ Información</button></div></article>
       <article class="event-card"><div class="event-card-kicker"><span class="event-kind-icon lunar" aria-hidden="true"></span><div class="event-type">Eclipse lunar penumbral</div></div><h3>20–21 febrero 2027</h3><p>Visible desde amplias zonas de América, Europa, África y Asia. La Luna no entra en la umbra terrestre.</p><div class="event-card-actions"><button class="btn event-select" type="button" data-select-eclipse="lunar2027feb">Seguir eclipse</button><button class="btn ghost event-info" type="button" data-event-info="lunar2027feb">+ Información</button></div></article>
       <article class="event-card"><div class="event-card-kicker"><span class="event-kind-icon lunar" aria-hidden="true"></span><div class="event-type">Eclipse lunar penumbral · casi imperceptible</div></div><h3>18 julio 2027</h3><p>La Luna apenas roza la penumbra terrestre durante unos minutos.</p><div class="event-card-actions"><button class="btn event-select" type="button" data-select-eclipse="lunar2027jul">Seguir eclipse</button><button class="btn ghost event-info" type="button" data-event-info="lunar2027jul">+ Información</button></div></article>
@@ -498,7 +498,8 @@ body[data-eclipse-mode^="lunar"] #lunarUmbra{
       <article class="event-card"><div class="event-card-kicker"><span class="event-kind-icon lunar" aria-hidden="true"></span><div class="event-type">Eclipse lunar parcial</div></div><h3>6–7 julio 2028</h3><p>Eclipse parcial visible desde Europa, África, Asia y Australia.</p><div class="event-card-actions"><button class="btn event-select" type="button" data-select-eclipse="lunar2028jul">Seguir eclipse</button><button class="btn ghost event-info" type="button" data-event-info="lunar2028jul">+ Información</button></div></article>
       <article class="event-card"><div class="event-card-kicker"><span class="event-kind-icon solar" aria-hidden="true"></span><div class="event-type">Eclipse solar total</div></div><h3>22 julio 2028</h3><p>La totalidad atraviesa el océano Índico, Australia y el Pacífico sur hacia Nueva Zelanda.</p><div class="event-card-actions"><button class="btn event-select" type="button" data-select-eclipse="solar2028jul">Seguir eclipse</button><button class="btn ghost event-info" type="button" data-event-info="solar2028jul">+ Información</button></div></article>
       <article class="event-card"><div class="event-card-kicker"><span class="event-kind-icon lunar" aria-hidden="true"></span><div class="event-type">Eclipse lunar total</div></div><h3>31 diciembre 2028 – 1 enero 2029</h3><p>Un eclipse lunar total visible desde Europa, África, Asia, Australia y el Pacífico.</p><div class="event-card-actions"><button class="btn event-select" type="button" data-select-eclipse="lunar2028dec">Seguir eclipse</button><button class="btn ghost event-info" type="button" data-event-info="lunar2028dec">+ Información</button></div></article>
-    </div>    </div>
+    </div>
+    <p id="eventPickerEmpty" role="status" hidden>No quedan eclipses en este calendario.</p>
   </section>
 </div>
 <div class="event-info-modal" id="eventInfoModal" aria-hidden="true">
@@ -627,20 +628,57 @@ const I18N={
     stageBefore:'Countdown to C1',stageTotal:'Totality · solar corona',stageAnnular:'Annularity',stageGrowing:'Partial eclipse · increasing phase',stageDecreasing:'Partial eclipse · decreasing phase',stageEnded:'Eclipse ended'
   }
 };
-let appLanguage='es';let selectedEclipseMode='lunar2026';let calculatedEclipseMode=null;let lunarRawEclipse=null;
+let appLanguage='es';let selectedEclipseMode=null;let calculatedEclipseMode=null;let lunarRawEclipse=null;
 const ECLIPSE_EVENTS={
  lunar2026:{family:'lunar',subtype:'partial',searchStart:'2026-08-20T00:00:00Z',expectedPeak:'2026-08-28T04:12:49Z',subtitleEs:'Eclipse lunar parcial · 28 agosto 2026',subtitleEn:'Partial lunar eclipse · 28 August 2026'},
  solar2027feb:{family:'solar',subtype:'annular',searchStart:'2027-01-25T00:00:00Z',expectedPeak:'2027-02-06T15:59:36Z',subtitleEs:'Eclipse solar anular · 6 febrero 2027',subtitleEn:'Annular solar eclipse · 6 February 2027'},
- lunar2027feb:{family:'lunar',subtype:'penumbral',searchStart:'2027-02-10T00:00:00Z',expectedPeak:'2027-02-20T23:12:50Z',subtitleEs:'Eclipse lunar penumbral · 20–21 febrero 2027',subtitleEn:'Penumbral lunar eclipse · 20–21 February 2027'},
+ lunar2027feb:{family:'lunar',subtype:'penumbral',searchStart:'2027-02-10T00:00:00Z',expectedPeak:'2027-02-20T23:12:50Z',lastDisplayDay:'2027-02-21',subtitleEs:'Eclipse lunar penumbral · 20–21 febrero 2027',subtitleEn:'Penumbral lunar eclipse · 20–21 February 2027'},
  lunar2027jul:{family:'lunar',subtype:'penumbral',searchStart:'2027-07-10T00:00:00Z',expectedPeak:'2027-07-18T16:02:53Z',subtitleEs:'Eclipse lunar penumbral · 18 julio 2027',subtitleEn:'Penumbral lunar eclipse · 18 July 2027'},
  solar2027:{family:'solar',subtype:'total',searchStart:'2027-07-20T00:00:00Z',expectedPeak:'2027-08-02T10:07:49Z',subtitleEs:'Eclipse solar total · 2 agosto 2027',subtitleEn:'Total solar eclipse · 2 August 2027'},
  lunar2027aug:{family:'lunar',subtype:'penumbral',searchStart:'2027-08-10T00:00:00Z',expectedPeak:'2027-08-17T07:13:43Z',subtitleEs:'Eclipse lunar penumbral · 16–17 agosto 2027',subtitleEn:'Penumbral lunar eclipse · 16–17 August 2027'},
  lunar2028jan:{family:'lunar',subtype:'partial',searchStart:'2028-01-05T00:00:00Z',expectedPeak:'2028-01-12T04:12:57Z',subtitleEs:'Eclipse lunar parcial · 11–12 enero 2028',subtitleEn:'Partial lunar eclipse · 11–12 January 2028'},
  solar2028jan:{family:'solar',subtype:'annular',searchStart:'2028-01-20T00:00:00Z',expectedPeak:'2028-01-26T15:07:47Z',subtitleEs:'Eclipse solar anular · 26 enero 2028',subtitleEn:'Annular solar eclipse · 26 January 2028'},
- lunar2028jul:{family:'lunar',subtype:'partial',searchStart:'2028-06-28T00:00:00Z',expectedPeak:'2028-07-06T18:19:40Z',subtitleEs:'Eclipse lunar parcial · 6–7 julio 2028',subtitleEn:'Partial lunar eclipse · 6–7 July 2028'},
+ lunar2028jul:{family:'lunar',subtype:'partial',searchStart:'2028-06-28T00:00:00Z',expectedPeak:'2028-07-06T18:19:40Z',lastDisplayDay:'2028-07-07',subtitleEs:'Eclipse lunar parcial · 6–7 julio 2028',subtitleEn:'Partial lunar eclipse · 6–7 July 2028'},
  solar2028jul:{family:'solar',subtype:'total',searchStart:'2028-07-15T00:00:00Z',expectedPeak:'2028-07-22T02:55:27Z',subtitleEs:'Eclipse solar total · 22 julio 2028',subtitleEn:'Total solar eclipse · 22 July 2028'},
- lunar2028dec:{family:'lunar',subtype:'total',searchStart:'2028-12-24T00:00:00Z',expectedPeak:'2028-12-31T16:51:58Z',subtitleEs:'Eclipse lunar total · 31 diciembre 2028',subtitleEn:'Total lunar eclipse · 31 December 2028'}
+ lunar2028dec:{family:'lunar',subtype:'total',searchStart:'2028-12-24T00:00:00Z',expectedPeak:'2028-12-31T16:51:58Z',lastDisplayDay:'2029-01-01',subtitleEs:'Eclipse lunar total · 31 diciembre 2028',subtitleEn:'Total lunar eclipse · 31 December 2028'}
 };
+// Show today's and future catalog events only; retain multi-day events through
+// their last advertised calendar day. The Dec 2026 update permanently hides older events.
+const CATALOG_START_DAY='2026-12-31';
+function localCalendarDay(now=new Date()){
+  return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+}
+function isUpcomingEvent(mode,now=new Date()){
+  const cfg=ECLIPSE_EVENTS[mode];
+  if(!cfg)return false;
+  const today=localCalendarDay(now);
+  const cutoff=today>CATALOG_START_DAY?today:CATALOG_START_DAY;
+  return (cfg.lastDisplayDay||cfg.expectedPeak.slice(0,10))>=cutoff;
+}
+function upcomingEventModes(now=new Date()){
+  return Object.keys(ECLIPSE_EVENTS).filter(mode=>isUpcomingEvent(mode,now));
+}
+selectedEclipseMode=upcomingEventModes()[0]||'solar2027feb';
+
+function refreshEventPicker(){
+  const now=new Date();
+  let visible=0;
+  document.querySelectorAll('#eventPicker .event-card').forEach(card=>{
+    const mode=card.querySelector('[data-select-eclipse]')?.dataset.selectEclipse;
+    card.hidden=!isUpcomingEvent(mode,now);
+    if(!card.hidden)visible++;
+  });
+  const title=document.getElementById('eventPickerTitle');
+  if(title)title.textContent=appLanguage==='en'?'Which eclipse do you want to follow?':'¿Qué eclipse quieres seguir?';
+  const text=document.getElementById('eventPickerText');
+  if(text)text.textContent=appLanguage==='en'?'Select an eclipse from today through December 2028. You can return to this menu using the ☰ button.':'Selecciona un eclipse desde hoy hasta diciembre de 2028. Podrás volver a este menú desde el botón ☰.';
+  const empty=document.getElementById('eventPickerEmpty');
+  if(empty){
+    empty.hidden=visible!==0;
+    empty.textContent=appLanguage==='en'?'There are no remaining eclipses in this calendar.':'No quedan eclipses en este calendario.';
+  }
+}
+
 // Exact UTC contacts for the 28 August 2026 partial lunar eclipse.
 const LUNAR_PHASE_2026={
   P1:new Date('2026-08-28T01:23:55Z'),
@@ -649,7 +687,7 @@ const LUNAR_PHASE_2026={
   U4:new Date('2026-08-28T05:51:55Z'),
   P4:new Date('2026-08-28T07:01:41Z')
 };
-function currentEventConfig(mode=selectedEclipseMode){return ECLIPSE_EVENTS[mode]||ECLIPSE_EVENTS.lunar2026}
+function currentEventConfig(mode=selectedEclipseMode){return ECLIPSE_EVENTS[mode]||ECLIPSE_EVENTS.solar2027feb}
 function isLunarMode(mode=selectedEclipseMode){return currentEventConfig(mode).family==='lunar'}
 function isPenumbralLunar(mode=selectedEclipseMode){return isLunarMode(mode)&&currentEventConfig(mode).subtype==='penumbral'}
 
@@ -701,7 +739,7 @@ function resetCalculatedUi(){
   try{resetSimulation()}catch(_){}
 }
 function selectEclipseMode(mode){
-  if(!ECLIPSE_EVENTS[mode])return;
+  if(!isUpcomingEvent(mode)){refreshEventPicker();return;}
   selectedEclipseMode=mode;
   document.body.dataset.eclipseMode=mode;
   resetCalculatedUi();
@@ -738,6 +776,7 @@ function applyLanguage(lang,{persist=true,refresh=true}={}){
   appLanguage=lang==='en'?'en':'es';document.documentElement.lang=appLanguage;document.title=tr('title');
   const small=document.querySelector('.brand small');if(small)small.textContent=tr('subtitle');
   translateTextNodes();
+  refreshEventPicker();
   const lb=document.querySelector('#languageToggle');if(lb){lb.setAttribute('aria-label',tr('langLabel'));lb.title=tr('langLabel');lb.textContent='💬';}
   const hb=document.querySelector('#helpToggle');if(hb){hb.setAttribute('aria-label',tr('helpLabel'));hb.title=tr('helpLabel');}
   const hc=document.querySelector('#helpClose');if(hc)hc.setAttribute('aria-label',tr('helpClose'));
@@ -2221,8 +2260,9 @@ function renderLunarMap(mode=selectedEclipseMode){
     ?`Visibility zones for ${cfg.subtitleEn}, calculated from its own NASA GSFC contact times and the Moon’s astronomical position. Basemap: OpenStreetMap.`
     :`Zonas de visibilidad para ${cfg.subtitleEs}, calculadas con sus propios contactos NASA GSFC y la posición astronómica de la Luna. Mapa base: OpenStreetMap.`);
 }
-function openEventPicker(){$('#eventPicker').classList.remove('hidden')}
+function openEventPicker(){refreshEventPicker();$('#eventPicker').classList.remove('hidden')}
 function openEventInfo(mode){
+  if(!isUpcomingEvent(mode)){refreshEventPicker();return;}
   const data=ECLIPSE_INFO[mode];if(!data)return;const title=appLanguage==='en'?data.titleEn:data.titleEs;$('#eventInfoTitle').textContent=title;$('#eventInfoText').textContent=appLanguage==='en'?data.textEn:data.textEs;$('#eventInfoModal').classList.add('open');$('#eventInfoModal').setAttribute('aria-hidden','false');const wrap=$('#eventInfoMapWrap'),status=$('#eventInfoMapStatus');wrap.classList.remove('loaded','error');status.textContent=appLanguage==='en'?'Building interactive map…':'Generando mapa interactivo…';clearEventMap();requestAnimationFrame(()=>requestAnimationFrame(()=>{try{if(!window.L)throw new Error('Leaflet unavailable');mode.startsWith('lunar')?renderLunarMap(mode):(mode==='solar2027'?renderSolarMap():(mode==='solar2027feb'?renderAnnularSolarMap():(mode==='solar2028jan'?renderNasaSolarPath(SOLAR_PATH_2028_JAN):(mode==='solar2028jul'?renderNasaSolarPath(SOLAR_PATH_2028_JUL):renderGenericSolarMap()))));wrap.classList.add('loaded');setTimeout(()=>eventInfoMap?.invalidateSize(),60)}catch(err){console.error(err);wrap.classList.add('error');status.textContent=appLanguage==='en'?'The interactive map could not be loaded. Check your internet connection.':'No se ha podido cargar el mapa interactivo. Comprueba la conexión a Internet.'}}));
 }
 function closeEventInfo(){clearEventMap();$('#eventInfoModal').classList.remove('open');$('#eventInfoModal').setAttribute('aria-hidden','true')}
@@ -2245,6 +2285,8 @@ function initApp(){
   document.querySelectorAll('[data-event-info-close]').forEach(el=>el.addEventListener('click',closeEventInfo));
   $('#eventMenuToggle')?.addEventListener('click',openEventPicker);
   openEventPicker();
+  setInterval(()=>{if(!$('#eventPicker')?.classList.contains('hidden'))refreshEventPicker()},60000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#eventPicker')?.classList.contains('hidden'))refreshEventPicker()});
 
   try{ preloadMediaSprite(); }catch(err){ console.warn('Audio preload skipped',err); }
   try{ setModeText(); }catch(err){ console.warn('Mode text init skipped',err); }
